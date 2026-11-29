@@ -65,7 +65,8 @@ Set `data-domains="networkstateatlas.com,www.networkstateatlas.com"` on the Umam
 
 - Once a month, the owner exports the previous month from the Umami dashboard and saves it in a private folder, never in this public repo.
 - A short note in the repo says how to do this and how to exclude your own visits (`localStorage.setItem('umami.disabled', 1)` in each browser).
-- **Unverified:** Umami says data can be exported on the free plan, but the format, and whether it includes event data, are unconfirmed. Try one export early. If it lacks clicks per community, return to this decision before writing the note.
+- Checked against an export of 2026-10-30 to 2026-11-29: the free plan downloads `website_event.csv`, `session_data.csv` and `event_data.csv`. `event_data.csv` has `event_id`, `event_name`, `data_key`, `string_value` and `created_at`, enough to count clicks per community. It held no rows, since no events are recorded yet, so confirm with real clicks after release.
+- `website_event.csv` holds per-visit details such as country, city and browser, another reason to keep exports private.
 
 ## Done when
 
