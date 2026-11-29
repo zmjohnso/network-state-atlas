@@ -247,6 +247,48 @@ async function checkPhoneWidth() {
 	await send('Emulation.clearDeviceMetricsOverride');
 }
 
+// A larger default font size is a browser setting, which scales rem and em units
+async function checkLargeText() {
+	for (const font of [16, 24, 32]) {
+		await send('Page.setFontSizes', { fontSizes: { standard: font } });
+		for (const width of [375, 700, 1200]) {
+			await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
+			for (const path of ['/', '/ways-out']) {
+				await visit(path);
+				const layout = await js(`(() => {
+					const header = document.querySelector('.header').getBoundingClientRect();
+					const items = [...document.querySelectorAll('.logo, .nav a, .theme-toggle')].map((el) => el.getBoundingClientRect());
+					const apart = (a, b) => a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
+					const map = document.querySelector('.map-page')?.getBoundingClientRect();
+					return {
+						font: getComputedStyle(document.documentElement).fontSize,
+						scroll: document.documentElement.scrollWidth,
+						inside: items.every((r) => r.left >= 0 && r.right <= ${width} && r.top >= header.top && r.bottom <= header.bottom + 0.5),
+						apart: items.every((a, i) => items.slice(i + 1).every((b) => apart(a, b))),
+						gap: document.querySelector('.main').getBoundingClientRect().top - header.bottom,
+						map: map && { top: map.top - header.bottom, bottom: innerHeight - map.bottom, height: map.height },
+						legendTop: map && document.querySelector('.legend').getBoundingClientRect().top - header.bottom,
+						pageHeight: document.documentElement.scrollHeight - innerHeight
+					};
+				})()`);
+				const name = `${path} at ${width}px with ${font}px text`;
+				check(`${name}: header holds its items without overlap`,
+					layout.font === `${font}px` && layout.inside && layout.apart, JSON.stringify(layout));
+				check(`${name}: nothing hides under the header or scrolls sideways`,
+					Math.abs(layout.gap) <= 1 && layout.scroll <= width, JSON.stringify(layout));
+				if (path === '/') {
+					check(`${name}: the map fills the rest of the screen`,
+						!!layout.map && Math.abs(layout.map.top) <= 1 && Math.abs(layout.map.bottom) <= 1 && layout.map.height > 100 && layout.pageHeight <= 1,
+						JSON.stringify(layout));
+					check(`${name}: the legend stays below the header`, layout.legendTop >= -0.5, JSON.stringify(layout));
+				}
+			}
+		}
+	}
+	await send('Page.setFontSizes', { fontSizes: { standard: 16 } });
+	await send('Emulation.clearDeviceMetricsOverride');
+}
+
 async function main() {
 	const dir = buildSite();
 	const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort'], { cwd: dir, stdio: 'ignore', detached: true });
@@ -276,6 +318,7 @@ async function main() {
 		await checkProfiles();
 		await checkInactiveLabels();
 		await checkPhoneWidth();
+		await checkLargeText();
 
 		const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 		check('sitemap lists /ways-out', sitemap.includes('<loc>https://networkstateatlas.com/ways-out</loc>'));

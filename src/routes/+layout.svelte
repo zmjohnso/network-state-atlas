@@ -73,22 +73,24 @@
 <style>
 	.app {
 		min-height: 100vh;
+		min-height: 100dvh;
 		display: flex;
 		flex-direction: column;
 	}
 
+	/* The header grows with the text size, so nothing below may assume its height */
 	.header {
-		height: var(--header-height);
+		min-height: 3.5rem;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 1rem;
+		gap: 0.25rem 1rem;
+		padding: 0.25rem 1rem;
 		border-bottom: 1px solid var(--color-border);
 		background: var(--color-bg);
-		position: fixed;
+		position: sticky;
 		top: 0;
-		left: 0;
-		right: 0;
 		z-index: 1000;
 	}
 
@@ -104,13 +106,15 @@
 
 	.nav {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 1.5rem;
+		justify-content: center;
+		gap: 0.25rem 1.5rem;
 	}
 
 	.main {
 		flex: 1;
-		margin-top: var(--header-height);
+		position: relative;
 	}
 
 	.theme-toggle {
@@ -136,16 +140,15 @@
 		height: 18px;
 	}
 
-	/* Logo above the links; --header-height grows to match in app.css */
-	@media (max-width: 600px) {
+	/* Logo above the links. In em, so larger text switches layout at a wider screen */
+	@media (max-width: 37.5em) {
 		.header {
 			flex-direction: column;
 			justify-content: center;
-			gap: 0.25rem;
 		}
 
 		.nav {
-			gap: 1rem;
+			column-gap: 1rem;
 		}
 	}
 </style>
