@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { CATEGORY_LABELS, CATEGORY_COLORS } from '$lib/types';
 	import { formatDate, formatDateRange, isStale, lastHeld, timingOf, type Route } from '$lib/ways';
+	import { taggedUrl, trackOutbound } from '$lib/outbound';
 
 	export let route: Route;
 	/** The visitor's date, or null before the browser has supplied it. */
@@ -39,7 +40,12 @@
 	{/if}
 
 	<p class="source">
-		<a href={way.url} target="_blank" rel="noopener">Source</a> · checked {formatDate(way.checked)}
+		<a
+			href={taggedUrl(way.url)}
+			target="_blank"
+			rel="noopener"
+			use:trackOutbound={{ community: community.slug, kind: 'route', level: way.level }}>Source</a
+		> · checked {formatDate(way.checked)}
 	</p>
 
 	{#if today && isStale(way.checked, today)}
