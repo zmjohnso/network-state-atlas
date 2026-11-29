@@ -101,7 +101,15 @@
 			"discord": "https://discord.gg/praxis"
 		},
 		"joinInfo": "Apply for citizenship through their website. Various membership tiers available.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join through the Praxis app and register a commitment to move. Homes in Uruguay are planned and not yet open. No cost is published.",
+				"url": "https://www.praxisnation.com/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "culdesac",
@@ -123,7 +131,16 @@
 			"twitter": "https://x.com/culdesac"
 		},
 		"joinInfo": "Apply for an apartment through their website. Currently open for leasing.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "relocate",
+				"summary": "Rent an apartment in the neighborhood. Listed from the $1300s for a studio to the $2700s for three bedrooms, subject to availability.",
+				"url": "https://culdesac.com/",
+				"checked": "2026-11-28",
+				"place": "Tempe, Arizona"
+			}
+		]
 	},
 	{
 		"slug": "network-school",
@@ -223,7 +240,21 @@
 			"discord": "https://discord.gg/NhJctu3m"
 		},
 		"joinInfo": "Apply for citizenship through their Typeform application.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Apply to join the network through an online form. No cost is published.",
+				"url": "https://afropolitan.io/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "online",
+				"summary": "Join the community on WhatsApp or Telegram.",
+				"url": "https://afropolitan.io/community",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "liberland",
@@ -245,7 +276,33 @@
 			"twitter": "https://x.com/liberland_org"
 		},
 		"joinInfo": "Apply for e-residency or citizenship through the official website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Apply online for e-residency or citizenship. Fees start from $150 for e-residency. Applications are reviewed, typically within two to three weeks, and refunded if denied.",
+				"url": "https://liberland.org/intro",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Winter weekend retreat of food and Danube traditions at Ark Liberland Village.",
+				"url": "https://liberland.org/events/167-winter-alchemy-retreat",
+				"checked": "2026-11-28",
+				"start": "2026-12-12",
+				"end": "2026-12-13",
+				"place": "Ark Village, Serbia"
+			},
+			{
+				"level": "try",
+				"summary": "One-day community gathering with a constitutional convention.",
+				"url": "https://liberland.org/events/166-liberland-grand-christmas-gala-2026",
+				"checked": "2026-11-28",
+				"start": "2026-12-18",
+				"end": "2026-12-18",
+				"place": "Prague, Czechia"
+			}
+		]
 	},
 	{
 		"slug": "nation3",
@@ -287,7 +344,15 @@
 			"twitter": "https://x.com/CityofTelosa"
 		},
 		"joinInfo": "Sign up for updates and contact through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Register interest, including as a future resident. The city is not built, and first residents are projected by 2030.",
+				"url": "https://cityoftelosa.com/faq/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "edge-esmeralda",
@@ -383,14 +448,25 @@
 			"website": "https://ipe.city"
 		},
 		"joinInfo": "Apply for the next Ipê Village or join community events through the Ipê City website.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Month-long popup village. Apply for membership at $600 a year, which includes the village and is paid only after approval. Shared accommodation is an optional $750.",
+				"url": "https://ipe.city/",
+				"checked": "2026-11-28",
+				"start": "2027-04-01",
+				"end": "2027-04-30",
+				"place": "Florianópolis, Brazil"
+			}
+		]
 	},
 	{
 		"slug": "infinita",
 		"name": "Infinita",
 		"category": "network-city",
 		"tagline": "Longevity biotech access through special jurisdictions",
-		"description": "Infinita City (formerly Vitalia) grew out of a longevity popup city in Próspera, Honduras. It now presents itself as a route to clinical access for biotech companies through jurisdictions including Próspera, Montana, New Hampshire, and the Bahamas. The Infinite Games ran in Próspera from February to March 2026.",
+		"description": "Infinita City (formerly Vitalia) grew out of a longevity popup city in Próspera, Honduras. It still offers stays in Infinita City on Roatán, while its main site presents clinical access for biotech companies through jurisdictions including Próspera, Montana, New Hampshire, and the Bahamas. The Infinite Games ran in Próspera from February to March 2026.",
 		"founded": 2023,
 		"status": "active",
 		"location": {
@@ -405,7 +481,23 @@
 			"twitter": "https://x.com/InfinitaCity"
 		},
 		"joinInfo": "Contact them through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Weekly stay in a private room, listed at about $959 a week and aimed at early-stage founders.",
+				"url": "https://www.infinita.co/city",
+				"checked": "2026-11-28",
+				"place": "Roatán, Honduras"
+			},
+			{
+				"level": "stay",
+				"summary": "Pass for access to spaces and community events, sold daily, monthly or yearly. No price is listed.",
+				"url": "https://www.infinita.co/city",
+				"checked": "2026-11-28",
+				"place": "Roatán, Honduras"
+			}
+		]
 	},
 	{
 		"slug": "moondao",
@@ -426,7 +518,15 @@
 			"twitter": "https://x.com/OfficialMoonDAO"
 		},
 		"joinInfo": "Become a citizen by joining the MoonDAO community.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Become a citizen with a 12-month membership at about $59 a year.",
+				"url": "https://moondao.com/join",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "blue-frontier",
@@ -447,7 +547,15 @@
 			"twitter": "https://x.com/seasteading"
 		},
 		"joinInfo": "Get involved through their website or attend seasteading conferences.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Volunteer on website, design, translation or fundraising work by email, or join the community groups.",
+				"url": "https://www.seasteading.org/get-involved/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "montelibero",
@@ -469,7 +577,21 @@
 			"twitter": "https://x.com/MonteliberoFSPE"
 		},
 		"joinInfo": "Learn how to participate remotely or relocate through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the community Telegram chats, in Russian or English.",
+				"url": "https://montelibero.org/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Move to Montenegro and take part. The movement says no permission is needed to declare yourself part of it.",
+				"url": "https://montelibero.org/declaration-of-participation-in-montelibero-movement/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "dont-die",
@@ -491,7 +613,15 @@
 			"discord": "https://discord.gg/bryanjohnson"
 		},
 		"joinInfo": "Join the Don't Die community through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Pledge citizenship through the website. Terms and cost are not shown on the page.",
+				"url": "https://dontdie.com/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "plumia",
@@ -513,7 +643,24 @@
 			"twitter": "https://x.com/PlumiaCountry"
 		},
 		"joinInfo": "Get involved through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Apply for individual membership, which the board may approve or reject. No fee is listed, and the most a member can be required to contribute is £1.",
+				"url": "https://www.plumia.org/membership-terms/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Invitation-only two-day summit. You applied for an invite.",
+				"url": "https://plumia.org/connect-summit/",
+				"checked": "2026-11-28",
+				"start": "2026-05-06",
+				"end": "2026-05-07",
+				"place": "Essaouira, Morocco"
+			}
+		]
 	},
 	{
 		"slug": "logos",
@@ -535,7 +682,15 @@
 			"discord": "https://discord.gg/logosnetwork"
 		},
 		"joinInfo": "Participate through their website and community channels.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the community, take part in a local Logos Circle or propose a new one.",
+				"url": "https://logos.co/movement",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "gelephu-mindfulness-city",
@@ -579,7 +734,22 @@
 			"twitter": "https://x.com/FREEMadeiraOrg"
 		},
 		"joinInfo": "Contact through their website to get involved.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the Telegram community or take an online Bitcoin course, in Portuguese.",
+				"url": "https://freemadeira.org/madeira",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Monthly in-person Bitcoin meetup on the last Wednesday of the month.",
+				"url": "https://freemadeira.org/",
+				"checked": "2026-11-28",
+				"place": "Madeira, Portugal"
+			}
+		]
 	},
 	{
 		"slug": "vitalist-bay",
@@ -657,7 +827,15 @@
 			"discord": "https://discord.gg/V7fg7h47sR"
 		},
 		"joinInfo": "Apply through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the Discord, then join a project or propose one.",
+				"url": "https://www.spectracities.com/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "cohere",
@@ -679,7 +857,15 @@
 			"twitter": "https://x.com/coherenetwork"
 		},
 		"joinInfo": "Apply for membership through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Apply for membership, followed by a video interview. Usually $500 a year, with a limited free offer for founding members. Locations are not yet bookable, and the page says contributing members can be issued securities.",
+				"url": "https://cohere.network/membership/belong.html",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "porta-norte",
@@ -701,7 +887,16 @@
 			"twitter": "https://x.com/portanortepa"
 		},
 		"joinInfo": "Contact the developer through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "relocate",
+				"summary": "Ask about buying a home through the enquiry form, which says homes are designed for household incomes from $3,500 a month.",
+				"url": "https://portanorte.com/",
+				"checked": "2026-11-28",
+				"place": "Panamá Norte, Panama"
+			}
+		]
 	},
 	{
 		"slug": "tamera",
@@ -722,7 +917,33 @@
 			"website": "https://tamera.org"
 		},
 		"joinInfo": "Visit for courses and programs through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Online courses. Check the site for dates and cost.",
+				"url": "https://tamera.org/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Visit in the April to mid-November guest season, through open afternoons, work times or a four to six week community course.",
+				"url": "https://tamera.org/visiting-tamera/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "On-site courses, with €35 a day for board and lodging and a €150 registration fee. The 2027 programme was due by the end of December 2026.",
+				"url": "https://tamera.org/prices-and-payment-policy/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "stay",
+				"summary": "Community Service Program working in the kitchen, in blocks of about two months, at a reduced fee.",
+				"url": "https://tamera.org/visiting-tamera/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "ciudad-morazan",
@@ -744,7 +965,15 @@
 			"twitter": "https://x.com/ciudadmorazan1"
 		},
 		"joinInfo": "Contact through their website for residency or business opportunities.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "relocate",
+				"summary": "Rent a 60 m² townhouse at 3,500 lempiras a month including public services. Open to Honduran citizens and legal residents. The page is undated.",
+				"url": "https://morazan.city/residence/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "itana",
@@ -766,7 +995,15 @@
 			"twitter": "https://x.com/itanaafrica"
 		},
 		"joinInfo": "Apply through their Typeform.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the digital residency community for $250 a year. Living in the district is not yet possible.",
+				"url": "https://itana.africa/community",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "zu-grama",
@@ -809,7 +1046,18 @@
 			"twitter": "https://x.com/zuitzerland"
 		},
 		"joinInfo": "Apply through their application form.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Residency programme for builders and researchers. The application form is closed.",
+				"url": "https://zuitzerland.ch/",
+				"checked": "2026-11-28",
+				"start": "2025-05-01",
+				"end": "2025-05-25",
+				"place": "Switzerland"
+			}
+		]
 	},
 	{
 		"slug": "embassy-network",
@@ -852,7 +1100,15 @@
 			"twitter": "https://x.com/closerearth"
 		},
 		"joinInfo": "Contact the team at team@closer.earth",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Chat with the team on Telegram. The platform is aimed at people starting villages.",
+				"url": "https://closer.earth/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "urbit",
@@ -873,7 +1129,15 @@
 			"twitter": "https://x.com/urbit"
 		},
 		"joinInfo": "Get started by acquiring an Urbit ID through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Start with a free temporary identity, or sign up for free hosting from Tlon with a phone number or email.",
+				"url": "https://urbit.org/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "viva-city",
@@ -928,7 +1192,15 @@
 			"discord": "https://discord.gg/vitadao"
 		},
 		"joinInfo": "Acquire VITA tokens to participate in governance and funding decisions.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Hold the VITA token to vote on proposals for research funding. No price is listed on the page.",
+				"url": "https://vitadao.com/vita-token",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "forma",
@@ -950,7 +1222,16 @@
 			"twitter": "https://x.com/formacity"
 		},
 		"joinInfo": "Apply through their website for assemblies and programs.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2025-01-25",
+		"ways": [
+			{
+				"level": "stay",
+				"summary": "Eight-week founder residency with a private room, March to May with no year given. Flights are not covered. Apply online, though the page also says coming soon.",
+				"url": "https://forma.city/residency",
+				"checked": "2026-11-28",
+				"place": "Bath, England"
+			}
+		]
 	},
 	{
 		"slug": "auroville",
@@ -1349,7 +1630,15 @@
 			"twitter": "https://x.com/RadxChange"
 		},
 		"joinInfo": "Join through their website, attend events, or participate in working groups.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Join the open community call on the first Wednesday of each month, or find or start a local chapter.",
+				"url": "https://www.radicalxchange.org/community/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "common-ground",
@@ -1413,7 +1702,23 @@
 			"twitter": "https://x.com/FreeStateNH"
 		},
 		"joinInfo": "Sign the statement of intent on fsp.org and plan your move to New Hampshire.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Visit for gatherings, talks and festivals, with a discount at a Free Stater inn.",
+				"url": "https://www.fsp.org/visit/",
+				"checked": "2026-11-28",
+				"place": "New Hampshire"
+			},
+			{
+				"level": "relocate",
+				"summary": "Sign the Statement of Intent and get help from volunteers with planning your move and with moving day.",
+				"url": "https://www.fsp.org/move/",
+				"checked": "2026-11-28",
+				"place": "New Hampshire"
+			}
+		]
 	},
 	{
 		"slug": "penadexo",
@@ -1464,7 +1769,22 @@
 			"twitter": "https://x.com/liberstadcity"
 		},
 		"joinInfo": "Apply for membership and land purchase through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Support membership at 590 NOK a year, with one day visit. A 500 NOK application is reviewed by hand and a 1,000 NOK ID fee follows approval.",
+				"url": "https://www.liberstad.com/membership",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Standard membership at 1,590 NOK a year for overnight visits and residency eligibility, plus application and ID fees. Not every applicant is accepted.",
+				"url": "https://www.liberstad.com/membership",
+				"checked": "2026-11-28",
+				"place": "Southern Norway"
+			}
+		]
 	},
 	{
 		"slug": "sark",
@@ -1485,7 +1805,21 @@
 			"website": "https://www.sark.co.uk"
 		},
 		"joinInfo": "Research residency requirements; no income tax but property-based levies apply.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Stay in visitor accommodation on the island.",
+				"url": "https://www.sark.co.uk/properties",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Rent or buy an open market home. You must be a UK citizen or allowed to move to the UK; local market homes are restricted. Sark offers no citizenship of its own.",
+				"url": "https://sarkgov.co.uk/living-on-sark",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "small-farm-cities",
@@ -1506,6 +1840,22 @@
 			"website": "https://www.smallfarmcities.com"
 		},
 		"joinInfo": "Contact through their website for investment or residency opportunities.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2025-01-25",
+		"ways": [
+			{
+				"level": "stay",
+				"summary": "Internship for university students from abroad, working on site in June and July. No year is given.",
+				"url": "https://www.smallfarmcities.com/internship",
+				"checked": "2026-11-28",
+				"place": "Malawi"
+			},
+			{
+				"level": "stay",
+				"summary": "Internship for Malawian students and recent graduates, with a monthly stipend and housing. Intake is open all year.",
+				"url": "https://www.smallfarmcities.com/internship",
+				"checked": "2026-11-28",
+				"place": "Malawi"
+			}
+		]
 	}
 ]
