@@ -8,7 +8,8 @@
 	export let showCommunity: boolean;
 
 	$: ({ community, way } = route);
-	$: timing = today ? timingOf(way, today) : null;
+	// Before the browser date arrives, the build date can still show what had already ended
+	$: timing = timingOf(way, today ?? __BUILT_ON__);
 </script>
 
 <article class="route">
@@ -31,7 +32,7 @@
 		<p class="when">{way.place}</p>
 	{/if}
 
-	{#if timing === 'now'}
+	{#if today && timing === 'now'}
 		<p class="label now">Happening now</p>
 	{:else if timing === 'past' && way.end}
 		<p class="label">{lastHeld(way.end)}</p>

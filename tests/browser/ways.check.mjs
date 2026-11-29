@@ -70,7 +70,8 @@ function buildSite() {
 	}
 	symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
 	writeFileSync(join(dir, 'src/lib/data/communities.json'), JSON.stringify(fixture));
-	execFileSync('npm', ['run', 'build'], { cwd: dir, stdio: 'pipe' });
+	// Fixed so that which fixture editions had ended at build time never depends on the real date
+	execFileSync('npm', ['run', 'build'], { cwd: dir, stdio: 'pipe', env: { ...process.env, ATLAS_BUILT_ON: '2026-11-28' } });
 	return dir;
 }
 
@@ -153,7 +154,22 @@ async function checkWaysPage() {
 	const expected = ['Mar 23 to 30, 2027', 'May 1 to 28, 2027', 'May 30 to Jun 27, 2026', 'Current online',
 		...['past', 'older', 'zed', 'alpha', 'next', 'current', 'ending', 'stale'].map((s) => `href="/community/${s}"`)];
 	check('without JavaScript every route and date is listed', response.ok && expected.every((e) => html.includes(e)), expected.filter((e) => !html.includes(e)));
-	check('without JavaScript nothing is labelled past, current or stale', response.ok && !/Happening now|Last held|Not checked recently/.test(html));
+	check('without JavaScript nothing is labelled current or stale', response.ok && !/Happening now|Not checked recently/.test(html));
+
+	const trySection = html.slice(html.indexOf('data-level="try"'), html.indexOf('data-level="stay"'));
+	const builtCards = trySection.split('<article').slice(1).map((card) => ({
+		slug: card.match(/href="\/community\/([a-z-]+)"/)?.[1],
+		ended: card.includes('Last held')
+	}));
+	const builtOrder = builtCards.map((c) => c.slug);
+	check('without JavaScript ended editions come last',
+		same(builtOrder, ['ending', 'current', 'next', 'alpha', 'zed', 'past', 'older']), builtOrder);
+	const builtEnded = builtCards.filter((c) => c.ended).map((c) => c.slug);
+	check('without JavaScript only editions ended before the build are labelled', same(builtEnded, ['past', 'older']), builtEnded);
+
+	const pastProfile = await (await fetch(`${BASE}/community/past`)).text();
+	check('without JavaScript an ended-only profile keeps its join instructions',
+		pastProfile.replace(/<script[\s\S]*?<\/script>/g, '').includes('Join instructions for Past'));
 }
 
 async function checkProfiles() {

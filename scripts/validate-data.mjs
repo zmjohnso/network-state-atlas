@@ -6,6 +6,7 @@ const DATA_FILE = fileURLToPath(new URL('../src/lib/data/communities.json', impo
 const TEXT_FIELDS = ['name', 'tagline', 'description', 'size', 'joinInfo'];
 // Longest temporary route that counts as "try" rather than "stay", counting both end days
 const TRY_MAX_DAYS = 42;
+const WAY_FIELDS = ['level', 'summary', 'url', 'checked', 'start', 'end', 'place'];
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
@@ -35,6 +36,10 @@ function checkWay(way, name, fail) {
 	if (!isObject(way)) {
 		fail(`${name} must be an object`);
 		return;
+	}
+
+	for (const key of Object.keys(way)) {
+		if (!WAY_FIELDS.includes(key)) fail(`${name}.${key} is not a known field`);
 	}
 
 	const { level, summary, url, checked, start, end, place } = way;

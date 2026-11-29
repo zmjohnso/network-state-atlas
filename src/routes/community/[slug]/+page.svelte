@@ -16,10 +16,11 @@
 	onMount(() => (today = localDate(new Date())));
 
 	// Empty for inactive communities and for those not yet mapped
-	$: wayGroups = Object.entries(groupRoutes([community], today)).filter(([, routes]) => routes.length > 0);
+	$: asOf = today ?? __BUILT_ON__;
+	$: wayGroups = Object.entries(groupRoutes([community], asOf)).filter(([, routes]) => routes.length > 0);
 	// Join instructions are only dropped while some route may still be open
 	$: showJoinInfo = wayGroups.every(([, routes]) =>
-		routes.every(({ way }) => today !== null && timingOf(way, today) === 'past')
+		routes.every(({ way }) => timingOf(way, asOf) === 'past')
 	);
 
 	$: editUrl = `https://github.com/zmjohnso/network-state-atlas/issues/new?${new URLSearchParams({

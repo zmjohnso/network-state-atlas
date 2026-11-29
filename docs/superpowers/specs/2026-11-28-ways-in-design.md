@@ -65,7 +65,7 @@ Source · checked Nov 28, 2026
 
 - Order within a section: happening now and upcoming by start date, then undated by name, then past by most recent.
 - Past routes stay, labelled "Last held <month year>". They show a track record.
-- "Past" and "happening now" are worked out in the visitor's browser, so a static build does not go stale.
+- "Past" and "happening now" are worked out in the visitor's browser, so a static build does not go stale. Until the browser supplies the date, the build date is used to list and label editions that had already ended; nothing is labelled current from it.
 - A route checked more than 12 months ago is labelled "Not checked recently".
 - Below the sections: "Not yet mapped", naming active and forming communities that have no routes.
 - An empty section says nothing has been mapped yet.

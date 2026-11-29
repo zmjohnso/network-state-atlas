@@ -23,11 +23,11 @@ export function timingOf(way: Way, today: string): Timing {
 	return way.start > today ? 'upcoming' : 'now';
 }
 
-function compareRoutes(a: Route, b: Route, today: string | null): number {
-	// Without a date nothing can be called past, so dated routes simply come first
+function compareRoutes(a: Route, b: Route, today: string): number {
+	// Current and upcoming editions, then undated routes, then ended editions
 	const rank = ({ way }: Route) => {
 		if (!way.start) return 1;
-		return today !== null && timingOf(way, today) === 'past' ? 2 : 0;
+		return timingOf(way, today) === 'past' ? 2 : 0;
 	};
 	const group = rank(a);
 	const byRank = group - rank(b);
@@ -40,7 +40,7 @@ function compareRoutes(a: Route, b: Route, today: string | null): number {
 }
 
 /** Routes of communities that are not inactive, grouped by level and put in display order. */
-export function groupRoutes(communities: Community[], today: string | null): Record<WayLevel, Route[]> {
+export function groupRoutes(communities: Community[], today: string): Record<WayLevel, Route[]> {
 	const groups: Record<WayLevel, Route[]> = { online: [], try: [], stay: [], relocate: [] };
 
 	for (const community of communities) {

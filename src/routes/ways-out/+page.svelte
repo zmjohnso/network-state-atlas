@@ -20,7 +20,7 @@
 	let today: string | null = null;
 	onMount(() => (today = localDate(new Date())));
 
-	$: groups = groupRoutes(data.communities, today);
+	$: groups = groupRoutes(data.communities, today ?? __BUILT_ON__);
 	$: unmapped = unmappedCommunities(data.communities);
 </script>
 

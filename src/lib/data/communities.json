@@ -313,7 +313,7 @@
 		"ways": [
 			{
 				"level": "try",
-				"summary": "Month-long popup village with weekly or monthly tickets. Accommodation and meals cost extra.",
+				"summary": "Month-long popup village that sold weekly or monthly tickets. Accommodation and meals cost extra.",
 				"url": "https://www.edgeesmeralda.com",
 				"checked": "2026-11-28",
 				"start": "2026-05-30",
@@ -355,7 +355,7 @@
 			},
 			{
 				"level": "try",
-				"summary": "Popup village that you applied to join.",
+				"summary": "Popup village. Entry was by application.",
 				"url": "https://www.edgecity.live/india26",
 				"checked": "2026-11-28",
 				"start": "2026-10-11",

@@ -114,6 +114,11 @@ test('rejects a route missing or misusing a required field', () => {
 	rejects(withWay({ place: '' }), /ways\[0\]\.place/);
 });
 
+test('rejects a field a route does not have, such as a typo', () => {
+	rejects(withWay({ palce: 'Town' }), /ways\[0\]\.palce is not a known field/);
+	assert.deepEqual(errorsFor(withWay({ place: 'Town' })), []);
+});
+
 test('rejects half-present, impossible or reversed dates', () => {
 	rejects(withWay({ start: '2027-03-23' }), /start and end/);
 	rejects(withWay({ end: '2027-03-30' }), /start and end/);

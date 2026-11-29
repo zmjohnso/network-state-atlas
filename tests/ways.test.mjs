@@ -34,9 +34,6 @@ test('an edition starting or ending today is happening now', () => {
 test('orders current and upcoming, then undated, then most recent past', () => {
 	assert.deepEqual(names(w.groupRoutes(all, TODAY).try), ['Current', 'Next', 'Alpha', 'Zed', 'Past', 'Older']);
 });
-test('without a date, orders dated by start then undated by name', () => {
-	assert.deepEqual(names(w.groupRoutes(all, null).try), ['Older', 'Past', 'Current', 'Next', 'Alpha', 'Zed']);
-});
 test('returns all four levels, each route in its own', () => {
 	const groups = w.groupRoutes([place('Two', [route({ level: 'online' }), route({ level: 'relocate' })])], TODAY);
 	assert.deepEqual(Object.keys(groups), ['online', 'try', 'stay', 'relocate']);
