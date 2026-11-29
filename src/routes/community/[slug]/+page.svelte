@@ -1,12 +1,22 @@
 <script lang="ts">
-	import { CATEGORY_LABELS, CATEGORY_COLORS, STATUS_LABELS } from '$lib/types';
+	import { onMount } from 'svelte';
+	import { CATEGORY_LABELS, CATEGORY_COLORS, LEVEL_LABELS, STATUS_LABELS, type WayLevel } from '$lib/types';
+	import { groupRoutes, localDate } from '$lib/ways';
 	import MiniMap from '$lib/components/MiniMap.svelte';
+	import RouteCard from '$lib/components/RouteCard.svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	$: community = data.community;
 	$: categoryColor = CATEGORY_COLORS[community.category];
+
+	// Set in the browser, so a page built weeks ago does not call old dates current
+	let today: string | null = null;
+	onMount(() => (today = localDate(new Date())));
+
+	// Empty for inactive communities and for those not yet mapped
+	$: wayGroups = Object.entries(groupRoutes([community], today)).filter(([, routes]) => routes.length > 0);
 
 	$: editUrl = `https://github.com/zmjohnso/network-state-atlas/issues/new?${new URLSearchParams({
 		title: `Edit: ${community.name}`,
@@ -110,8 +120,20 @@
 		</div>
 
 		<div class="join">
-			<h2>Get Involved</h2>
-			<p>{community.joinInfo}</p>
+			{#if wayGroups.length > 0}
+				<h2>Ways in</h2>
+				{#each wayGroups as [level, routes] (level)}
+					<h3>{LEVEL_LABELS[level as WayLevel]}</h3>
+					<div class="routes">
+						{#each routes as route (route.way)}
+							<RouteCard {route} {today} showCommunity={false} />
+						{/each}
+					</div>
+				{/each}
+			{:else}
+				<h2>Get Involved</h2>
+				<p>{community.joinInfo}</p>
+			{/if}
 			{#if community.links.website}
 				<a href={community.links.website} target="_blank" rel="noopener" class="cta">
 					Visit Website →
@@ -194,6 +216,17 @@
 	h2 {
 		font-size: 1.125rem;
 		margin: 0 0 0.75rem 0;
+	}
+
+	h3 {
+		font-size: 0.9375rem;
+		margin: 1rem 0 0.5rem;
+	}
+
+	.routes {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
 	}
 
 	.description p {

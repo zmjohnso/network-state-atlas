@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Community } from '$lib/types';
-	import { CATEGORY_LABELS, CATEGORY_COLORS } from '$lib/types';
+	import { CATEGORY_LABELS, CATEGORY_COLORS, STATUS_LABELS } from '$lib/types';
 
 	export let community: Community;
 
@@ -11,6 +11,9 @@
 	<span class="category-badge" style="background-color: {categoryColor}">
 		{CATEGORY_LABELS[community.category]}
 	</span>
+	{#if community.status === 'inactive'}
+		<span class="status-badge">{STATUS_LABELS.inactive}</span>
+	{/if}
 	<h3>{community.name}</h3>
 	<p class="tagline">{community.tagline}</p>
 	<p class="location">
@@ -47,6 +50,17 @@
 		padding: 0.125rem 0.5rem;
 		color: white;
 		border-radius: 4px;
+		font-size: 0.6875rem;
+		font-weight: 500;
+	}
+
+	.status-badge {
+		display: inline-block;
+		margin-left: 0.375rem;
+		padding: 0.125rem 0.5rem;
+		border: 1px solid var(--color-text-muted);
+		border-radius: 4px;
+		color: var(--color-text-muted);
 		font-size: 0.6875rem;
 		font-weight: 500;
 	}

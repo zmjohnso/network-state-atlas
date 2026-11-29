@@ -39,10 +39,12 @@ const fixture = [
 	place('Current', [
 		dated('2027-03-23', '2027-03-30', { summary: 'Current village', place: 'Elsewhere', url: 'https://example.com/current' }),
 		route({ level: 'online', summary: 'Current online' })
-	]),
+	], 'active', { location: { hasPhysical: true, coordinates: [40, -100], label: 'There' } }),
 	place('Ending', [dated('2027-03-01', '2027-03-25')]),
 	place('Stale', [route({ level: 'relocate', checked: '2025-01-01' })]),
-	place('Gone', [route({ summary: 'Gone route' })], 'inactive'),
+	place('Gone', [route({ summary: 'Gone route' })], 'inactive', {
+		location: { hasPhysical: true, coordinates: [10, 20], label: 'Here' }
+	}),
 	place('Empty', []),
 	place('Blank', undefined, 'forming'),
 	place('Dead', undefined, 'inactive')
@@ -154,6 +156,52 @@ async function checkWaysPage() {
 	check('without JavaScript nothing is labelled past, current or stale', response.ok && !/Happening now|Last held|Not checked recently/.test(html));
 }
 
+async function checkProfiles() {
+	const read = () => js(`({
+		text: document.querySelector('.join')?.innerText.replace(/\\s+/g, ' ') ?? '',
+		page: document.querySelector('main').innerText,
+		website: [...document.querySelectorAll('.join a')].some((a) => a.textContent.includes('Visit Website'))
+	})`);
+
+	await visit('/community/current');
+	const current = await read();
+	const at = (part) => current.text.indexOf(part);
+	check('a profile with routes lists ways in', at('Ways in') === 0, current.text);
+	check('routes replace the join instructions', !!current.text && !current.page.includes('Join instructions for Current'), current.text);
+	check('profile routes are in level order with level names',
+		at('Join online') >= 0 && at('Join online') < at('Current online') && at('Current online') < at('Try it') && at('Try it') < at('Current village'), current.text);
+	check('profile routes are dated against today', current.text.includes('Happening now'), current.text);
+	check('the website button stays', current.website, current.text);
+
+	await visit('/community/blank');
+	const blank = await read();
+	check('a profile without routes shows join instructions', blank.page.includes('Join instructions for Blank') && !blank.page.includes('Ways in'), blank.text);
+
+	await visit('/community/gone');
+	const gone = await read();
+	check('an inactive profile shows no ways in', gone.page.includes('Inactive') && !gone.page.includes('Ways in') && !gone.page.includes('Gone route'), gone.text);
+}
+
+async function checkInactiveLabels() {
+	await visit('/directory');
+	const cards = await js(`Object.fromEntries([...document.querySelectorAll('.card')].map((c) => [c.querySelector('h3').textContent.trim(), c.innerText]))`);
+	check('the directory card of an inactive community says so', cards.Gone?.includes('Inactive'), cards.Gone);
+	check('an active directory card does not', !!cards.Current && !cards.Current.includes('Inactive'), cards.Current);
+
+	await visit('/');
+	await wait(800);
+	const popups = {};
+	const markers = await js(`document.querySelectorAll('.map-container .custom-marker').length`);
+	for (let i = 0; i < markers; i++) {
+		await js(`document.querySelectorAll('.map-container .custom-marker')[${i}].click()`);
+		await wait(700);
+		const popup = await js(`[document.querySelector('.popup-title')?.textContent, document.querySelector('.popup-content')?.innerText]`);
+		if (popup[0]) popups[popup[0]] = popup[1];
+	}
+	check('the map popup of an inactive community says so', popups.Gone?.includes('Inactive'), JSON.stringify(popups));
+	check('an active map popup does not', !!popups.Current && !popups.Current.includes('Inactive'), JSON.stringify(popups));
+}
+
 async function checkPhoneWidth() {
 	await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: false });
 	for (const path of ['/', '/ways-out', '/directory']) {
@@ -204,6 +252,8 @@ async function main() {
 		});
 
 		await checkWaysPage();
+		await checkProfiles();
+		await checkInactiveLabels();
 		await checkPhoneWidth();
 
 		const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();

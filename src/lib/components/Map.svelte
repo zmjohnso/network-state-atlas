@@ -2,7 +2,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { browser } from '$app/environment';
 	import type { Community, CategoryType, StatusType } from '$lib/types';
-	import { CATEGORY_COLORS, CATEGORY_LABELS } from '$lib/types';
+	import { CATEGORY_COLORS, CATEGORY_LABELS, STATUS_LABELS } from '$lib/types';
 	import { escapeHtml } from '$lib/escapeHtml';
 
 	interface Props {
@@ -53,6 +53,7 @@
 					<div class="popup-category" style="background: ${color};">
 						${CATEGORY_LABELS[community.category]}
 					</div>
+					${community.status === 'inactive' ? `<div class="popup-status">${STATUS_LABELS.inactive}</div>` : ''}
 					<h3 class="popup-title">${escapeHtml(community.name)}</h3>
 					<p class="popup-tagline">${escapeHtml(community.tagline)}</p>
 					<a href="/community/${escapeHtml(community.slug)}" class="popup-link">View Profile →</a>
