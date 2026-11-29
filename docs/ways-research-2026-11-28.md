@@ -67,7 +67,7 @@ praxis, culdesac, afropolitan, liberland (incl. two dated December 2026 events),
 | neom-the-line | Newsletter sign-up only |
 | catawba-digital-economic-zone | Company registration only |
 | dunia-cyber-city | Partner site does not mention it |
-| konza-technopolis | Site visit booking refuses access |
+| konza-technopolis | Site visit booking refuses access; website link since removed |
 | pop-up-city-asia | Certificate does not match the domain |
 | common-ground | Certificate cannot be verified |
 
@@ -78,7 +78,7 @@ praxis, culdesac, afropolitan, liberland (incl. two dated December 2026 events),
 - Cohere's summary notes that contributing members can be issued securities.
 
 ### Site problems found
-- **konza.go.ke** is the official site and looks normal, and the maintainer chose to keep the link. On 2026-11-28 its homepage source also held links to gambling sites positioned off screen, which a visitor would not see.
+- **Konza's website (`konza.go.ke`) is treated as compromised** and its link was removed. On 2026-11-28 its homepage source held links to gambling sites positioned off screen, which a visitor would not see. Do not fetch it again until the maintainer has cleared it.
 
 ### Data to revisit (not changed)
 - moondao lists "5,000+ members"; its join page shows about 267 citizens.
