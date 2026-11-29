@@ -268,7 +268,7 @@ async function checkOutbound() {
 
 - [ ] **Step 1: Write the note**, covering only:
   - Exclude your own visits: `localStorage.setItem('umami.disabled', 1)` in the console on each hostname, in each browser and device.
-  - Monthly: in Umami's data settings, export a range covering the previous month. If only "last 30 days" is offered, export at least every 30 days and drop repeats by `event_id`.
+  - Monthly: in Umami's data settings, export a range covering the previous month. If only "last 30 days" is offered, export at least every 30 days and drop repeats: `website_event.csv` by `event_id`, `event_data.csv` by `event_id` and `data_key`, `session_data.csv` by `session_id` and `data_key`.
   - Save `website_event.csv`, `session_data.csv` and `event_data.csv` in a dated folder in private storage. Never commit them: `website_event.csv` has visitors' country, city and browser.
   - Clicks per community: in `event_data.csv`, take rows where `event_name` is `outbound-click` and `data_key` is `community`, and count by `string_value`. Rows for `kind` and `level` share the click's `event_id`.
   - History is kept for 6 months on the free plan.
