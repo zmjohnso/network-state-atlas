@@ -8,6 +8,17 @@
 	$: community = data.community;
 	$: categoryColor = CATEGORY_COLORS[community.category];
 
+	$: editUrl = `https://github.com/zmjohnso/network-state-atlas/issues/new?${new URLSearchParams({
+		title: `Edit: ${community.name}`,
+		body: [
+			`**Profile:** https://networkstateatlas.com/community/${community.slug}`,
+			'',
+			'**What should change?**',
+			'',
+			'**Source link:**'
+		].join('\n')
+	})}`;
+
 	$: jsonLd = {
 		"@context": "https://schema.org",
 		"@type": "Organization",
@@ -130,7 +141,8 @@
 		</div>
 
 		<footer class="meta">
-			Last updated: {community.lastUpdated}
+			Last updated: {community.lastUpdated} ·
+			<a href={editUrl} target="_blank" rel="noopener">Suggest an edit</a>
 		</footer>
 	</section>
 </article>

@@ -3,6 +3,7 @@
 	import { browser } from '$app/environment';
 	import type { Community, CategoryType, StatusType } from '$lib/types';
 	import { CATEGORY_COLORS, CATEGORY_LABELS } from '$lib/types';
+	import { escapeHtml } from '$lib/escapeHtml';
 
 	interface Props {
 		communities: Community[];
@@ -52,9 +53,9 @@
 					<div class="popup-category" style="background: ${color};">
 						${CATEGORY_LABELS[community.category]}
 					</div>
-					<h3 class="popup-title">${community.name}</h3>
-					<p class="popup-tagline">${community.tagline}</p>
-					<a href="/community/${community.slug}" class="popup-link">View Profile →</a>
+					<h3 class="popup-title">${escapeHtml(community.name)}</h3>
+					<p class="popup-tagline">${escapeHtml(community.tagline)}</p>
+					<a href="/community/${escapeHtml(community.slug)}" class="popup-link">View Profile →</a>
 				</div>
 			`);
 

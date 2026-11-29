@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { afterNavigate, goto } from '$app/navigation';
 	import CommunityCard from '$lib/components/CommunityCard.svelte';
 	import { CATEGORY_LABELS, STATUS_LABELS } from '$lib/types';
 	import type { CategoryType, StatusType, Community } from '$lib/types';
@@ -10,6 +11,31 @@
 	let selectedCategory: CategoryType | '' = '';
 	let selectedStatus: StatusType | '' = '';
 	let sortBy: 'name' | 'founded' | 'updated' = 'name';
+	let initialized = false;
+
+	// Runs on first load and on later visits, such as clicking the header link while filtered.
+	// Not read during prerender, where query parameters are unavailable.
+	afterNavigate(() => {
+		const params = new URLSearchParams(window.location.search);
+		const category = params.get('category') ?? '';
+		const status = params.get('status') ?? '';
+		searchQuery = params.get('q') ?? '';
+		selectedCategory = Object.hasOwn(CATEGORY_LABELS, category) ? (category as CategoryType) : '';
+		selectedStatus = Object.hasOwn(STATUS_LABELS, status) ? (status as StatusType) : '';
+		initialized = true;
+	});
+
+	function syncUrl() {
+		if (!initialized) return;
+		const params = new URLSearchParams();
+		if (searchQuery) params.set('q', searchQuery);
+		if (selectedCategory) params.set('category', selectedCategory);
+		if (selectedStatus) params.set('status', selectedStatus);
+		const qs = params.toString();
+		goto(qs ? `?${qs}` : '/directory', { replaceState: true, keepFocus: true, noScroll: true });
+	}
+
+	$: searchQuery, selectedCategory, selectedStatus, syncUrl();
 
 	$: filteredCommunities = data.communities
 		.filter((c) => {

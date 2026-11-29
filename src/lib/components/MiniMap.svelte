@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { browser } from '$app/environment';
+	import { escapeHtml } from '$lib/escapeHtml';
 
 	export let coordinates: [number, number];
 	export let name: string;
@@ -33,7 +34,7 @@
 		});
 
 		L.marker(coordinates, { icon })
-			.bindPopup(name)
+			.bindPopup(escapeHtml(name))
 			.addTo(mapInstance);
 
 		mapInstance.invalidateSize();
