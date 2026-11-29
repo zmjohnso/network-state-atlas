@@ -68,7 +68,7 @@
 		<h1>{community.name}</h1>
 		<p class="tagline">{community.tagline}</p>
 		<p class="status">
-			{STATUS_LABELS[community.status]} since {community.founded}
+			{STATUS_LABELS[community.status]} · Founded {community.founded}
 		</p>
 	</header>
 

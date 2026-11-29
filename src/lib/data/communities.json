@@ -26,23 +26,23 @@
 		"name": "Cabin",
 		"category": "network-city",
 		"tagline": "Building a decentralized city for creators",
-		"description": "Cabin is building a network of coliving neighborhoods for people who want to live and work near nature while staying connected to an online community. Members can stay at various Cabin neighborhoods around the world.",
+		"description": "Cabin set out to build a network city of coliving neighborhoods for people who want to live and work near nature while staying connected online. In 2025 it wound down its DAO and central operations and distributed the treasury to token holders. Neighborhoods are reported to continue independently.",
 		"founded": 2021,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [30.2672, -97.7431],
 			"label": "USA, Canada, Global"
 		},
 		"focus": ["coliving", "creators", "nature"],
-		"size": "1000+ members",
+		"size": "Not currently reported",
 		"links": {
 			"website": "https://cabin.city",
 			"twitter": "https://x.com/creatorcabins",
 			"discord": "https://discord.com/invite/ttgRU7QKVE"
 		},
-		"joinInfo": "Apply through their website for citizenship or neighborhood stays.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "Contact individual neighborhoods about stays.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "zuzalu",
@@ -71,22 +71,23 @@
 		"name": "Praxis",
 		"category": "network-state",
 		"tagline": "Building a new city that enables us to live more vital lives",
-		"description": "Praxis is building a new city focused on vitality—advancing human flourishing through better governance, health, and community. They are assembling a community of builders and acquiring land for their first physical location in the Mediterranean region.",
+		"description": "Praxis is building a new city focused on vitality, advancing human flourishing through better governance, health, and community. In September 2026 it announced that its first residential project, Praxis I, will be in the +Colonia development beside Colonia del Sacramento, Uruguay, without a special zone or charter.",
 		"founded": 2019,
 		"status": "forming",
 		"location": {
-			"hasPhysical": false,
-			"label": "Global, USA, Canada, Europe"
+			"hasPhysical": true,
+			"coordinates": [-34.4626, -57.84],
+			"label": "Colonia del Sacramento, Uruguay (planned)"
 		},
 		"focus": ["vitality", "governance", "health"],
-		"size": "10,000+ community members",
+		"size": "150,000+ members (self-reported)",
 		"links": {
-			"website": "https://praxissociety.com",
+			"website": "https://www.praxisnation.com",
 			"twitter": "https://x.com/PraxisSociety",
 			"discord": "https://discord.gg/praxis"
 		},
 		"joinInfo": "Apply for citizenship through their website. Various membership tiers available.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "culdesac",
@@ -199,7 +200,7 @@
 			"discord": "https://discord.gg/NhJctu3m"
 		},
 		"joinInfo": "Apply for citizenship through their Typeform application.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "liberland",
@@ -215,13 +216,13 @@
 			"label": "Croatia/Serbia border"
 		},
 		"focus": ["libertarianism", "freedom", "minimal-government"],
-		"size": "700,000+ registered citizens",
+		"size": "800,000+ citizenship applicants (self-reported)",
 		"links": {
 			"website": "https://liberland.org",
 			"twitter": "https://x.com/liberland_org"
 		},
 		"joinInfo": "Apply for e-residency or citizenship through the official website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "nation3",
@@ -230,7 +231,7 @@
 		"tagline": "Building a web3 solarpunk society",
 		"description": "Nation3 is building a sovereign cloud nation—a digital-first nation state with its own jurisdiction, passport NFTs, and governance system. The vision is to create a solarpunk society that exists primarily online.",
 		"founded": 2022,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": false,
 			"label": "Global (virtual)"
@@ -238,12 +239,11 @@
 		"focus": ["web3", "solarpunk", "governance"],
 		"size": "5,000+ passport holders",
 		"links": {
-			"website": "https://nation3.org",
 			"twitter": "https://x.com/Nation3DAO",
 			"discord": "https://discord.gg/nation3"
 		},
-		"joinInfo": "Acquire a Nation3 passport NFT to become a citizen.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "No working website at last check. See the project's social accounts for updates.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "city-of-telosa",
@@ -335,8 +335,8 @@
 		"slug": "infinita",
 		"name": "Infinita",
 		"category": "network-city",
-		"tagline": "Accelerating life extension technologies through a decentralized city model",
-		"description": "Infinita (formerly Vitalia) is a special economic zone in Próspera, Honduras focused on longevity research and life extension. It brings together researchers, entrepreneurs, and biohackers to accelerate anti-aging technologies.",
+		"tagline": "Longevity biotech access through special jurisdictions",
+		"description": "Infinita City (formerly Vitalia) grew out of a longevity popup city in Próspera, Honduras. It now presents itself as a route to clinical access for biotech companies through jurisdictions including Próspera, Montana, New Hampshire, and the Bahamas. The Infinite Games ran in Próspera from February to March 2026.",
 		"founded": 2023,
 		"status": "active",
 		"location": {
@@ -347,11 +347,11 @@
 		"focus": ["longevity", "biotech", "life-extension"],
 		"size": "100+ residents",
 		"links": {
-			"website": "https://infinita.city",
+			"website": "https://www.infinita.co",
 			"twitter": "https://x.com/InfinitaCity"
 		},
-		"joinInfo": "Apply to attend Infinita events or become a resident.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "Contact them through their website.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "moondao",
@@ -372,19 +372,19 @@
 			"twitter": "https://x.com/OfficialMoonDAO"
 		},
 		"joinInfo": "Become a citizen by joining the MoonDAO community.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "blue-frontier",
-		"name": "Blue Frontier",
+		"name": "The Seasteading Institute",
 		"category": "charter-city",
-		"tagline": "Building the first seastead with innovative governance and sustainable living",
-		"description": "Blue Frontier (formerly The Seasteading Institute) is working to build permanent floating communities on the ocean. The project aims to create new jurisdictions with innovative governance and sustainable ocean-based living.",
+		"tagline": "Working toward permanent floating communities",
+		"description": "The Seasteading Institute works to enable floating societies with new forms of governance. Its spin-off Blue Frontiers pursued a floating island project in French Polynesia, which stalled in 2018. The institute remains active, and no seastead site is currently announced.",
 		"founded": 2008,
 		"status": "forming",
 		"location": {
 			"hasPhysical": false,
-			"label": "French Polynesia (planned)"
+			"label": "Global (no site announced)"
 		},
 		"focus": ["seasteading", "ocean-living", "governance"],
 		"size": "10,000+ supporters",
@@ -393,7 +393,7 @@
 			"twitter": "https://x.com/seasteading"
 		},
 		"joinInfo": "Get involved through their website or attend seasteading conferences.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "montelibero",
@@ -415,7 +415,7 @@
 			"twitter": "https://x.com/MonteliberoFSPE"
 		},
 		"joinInfo": "Learn how to participate remotely or relocate through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "dont-die",
@@ -437,7 +437,7 @@
 			"discord": "https://discord.gg/bryanjohnson"
 		},
 		"joinInfo": "Join the Don't Die community through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "plumia",
@@ -466,7 +466,7 @@
 		"name": "Logos",
 		"category": "digital-community",
 		"tagline": "Creating a self-sovereign, privacy-preserving, decentralized network state",
-		"description": "Logos is building a trust-minimized, decentralized network state. The project develops technologies for self-sovereignty, privacy, and freedom, including communication tools and governance systems.",
+		"description": "Logos is building a trust-minimized, decentralized network state. The project develops technologies for self-sovereignty, privacy, and freedom, including communication tools and governance systems. It ran public testnets during 2026, with mainnet planned for 2027, and organizes local meetups called Logos Circles.",
 		"founded": 2022,
 		"status": "active",
 		"location": {
@@ -481,14 +481,14 @@
 			"discord": "https://discord.gg/logosnetwork"
 		},
 		"joinInfo": "Participate through their website and community channels.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "gelephu-mindfulness-city",
 		"name": "Gelephu Mindfulness City",
 		"category": "special-economic-zone",
 		"tagline": "Integrating economic growth with mindfulness and sustainability",
-		"description": "Gelephu Mindfulness City is an ambitious project by the Kingdom of Bhutan to create a new city that integrates economic development with mindfulness, sustainability, and Gross National Happiness principles.",
+		"description": "Gelephu Mindfulness City is an ambitious project by the Kingdom of Bhutan to create a new city that integrates economic development with mindfulness, sustainability, and Gross National Happiness principles. Construction is under way, and in November 2026 volunteers completed 108 stupas along a riverbank at the site.",
 		"founded": 2024,
 		"status": "forming",
 		"location": {
@@ -503,7 +503,7 @@
 			"twitter": "https://x.com/gelephumindcity"
 		},
 		"joinInfo": "Engage through the GMC website for opportunities.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "free-madeira",
@@ -521,11 +521,11 @@
 		"focus": ["bitcoin", "blockchain", "innovation"],
 		"size": "1,000+ community members",
 		"links": {
-			"website": "https://freemadeira.com",
+			"website": "https://freemadeira.org",
 			"twitter": "https://x.com/FREEMadeiraOrg"
 		},
 		"joinInfo": "Contact through their website to get involved.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "vitalist-bay",
@@ -556,7 +556,7 @@
 		"tagline": "Building a vanlife community",
 		"description": "Kift is creating a network of mobile living communities for vanlifers and nomads. Members get access to land, resources, and community across multiple locations throughout North America.",
 		"founded": 2021,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [39.8283, -98.5795],
@@ -565,12 +565,11 @@
 		"focus": ["vanlife", "mobility", "community"],
 		"size": "5,000+ members",
 		"links": {
-			"website": "https://kift.com",
 			"twitter": "https://x.com/kiftlife",
 			"discord": "https://discord.gg/tSKesnsPWu"
 		},
-		"joinInfo": "Apply for membership through their website.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "No working website at last check. See the project's social accounts for updates.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "spectra",
@@ -621,22 +620,23 @@
 		"slug": "porta-norte",
 		"name": "Porta Norte",
 		"category": "intentional-community",
-		"tagline": "Building a European town integrated with nature",
-		"description": "Porta Norte is developing a new town in Europe that integrates modern living with nature. The project emphasizes sustainable development, community connection, and quality of life.",
+		"tagline": "A planned walkable town north of Panama City",
+		"description": "Porta Norte is a 260-hectare master-planned community in Panamá Norte, next to the Panama Golf Club. It is designed around walkability and the 15-minute city model, integrating homes and daily services with nature.",
 		"founded": 2022,
 		"status": "forming",
 		"location": {
-			"hasPhysical": false,
-			"label": "Europe (location TBD)"
+			"hasPhysical": true,
+			"coordinates": [9.0984, -79.4699],
+			"label": "Panama City, Panama"
 		},
 		"focus": ["nature", "sustainability", "community"],
-		"size": "1,000+ interested",
+		"size": "260 hectares planned",
 		"links": {
-			"website": "https://portanorte.eu",
+			"website": "https://portanorte.com",
 			"twitter": "https://x.com/portanortepa"
 		},
-		"joinInfo": "Express interest through their Google Form.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "Contact the developer through their website.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "tamera",
@@ -657,14 +657,14 @@
 			"website": "https://tamera.org"
 		},
 		"joinInfo": "Visit for courses and programs through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "ciudad-morazan",
 		"name": "Ciudad Morazán",
 		"category": "charter-city",
 		"tagline": "Creating a safe, self-sustaining, and business-friendly community",
-		"description": "Ciudad Morazán is a private city development in Honduras offering industrial, residential, and commercial spaces. The project operates under Honduras' ZEDE framework with its own governance structure.",
+		"description": "Ciudad Morazán is a private city development near Choloma, Honduras, offering industrial, residential, and commercial space. It was established under the ZEDE framework, which Honduras repealed in 2022 and its Supreme Court declared unconstitutional in 2024.",
 		"founded": 2020,
 		"status": "active",
 		"location": {
@@ -679,14 +679,14 @@
 			"twitter": "https://x.com/ciudadmorazan1"
 		},
 		"joinInfo": "Contact through their website for residency or business opportunities.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "itana",
 		"name": "Itana by Talent Cities",
 		"category": "charter-city",
 		"tagline": "Building a remote-work-friendly city in Nigeria's Lekki Free Zone",
-		"description": "Itana is developing a modern, tech-enabled city in Nigeria's Lekki Free Trade Zone. The project aims to create a hub for African tech talent and remote workers with world-class infrastructure.",
+		"description": "Itana is a digital free zone in Alaro City, within Lagos State's Lekki Free Zone corridor in Nigeria, aimed at African tech talent and digital businesses. In September 2026 Nigeria's president ordered a roadmap for the full launch of the country's Digital Free Zones initiative, with Itana taking part.",
 		"founded": 2022,
 		"status": "forming",
 		"location": {
@@ -701,7 +701,7 @@
 			"twitter": "https://x.com/itanaafrica"
 		},
 		"joinInfo": "Apply through their Typeform.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "zu-grama",
@@ -710,7 +710,7 @@
 		"tagline": "Catapulting India's innovation ecosystem by connecting local talent with international experts",
 		"description": "Zu Grama is a popup city initiative in India that brings together local entrepreneurs, researchers, and international innovators. The project aims to accelerate India's tech and startup ecosystem through intensive collaboration events.",
 		"founded": 2024,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [12.9716, 77.5946],
@@ -719,11 +719,10 @@
 		"focus": ["innovation", "entrepreneurship", "india"],
 		"size": "200+ per event",
 		"links": {
-			"website": "https://zugrama.com",
 			"twitter": "https://x.com/ZuGramaIndia"
 		},
-		"joinInfo": "Apply through their Google Form for upcoming events.",
-		"lastUpdated": "2025-01-24"
+		"joinInfo": "No working website at last check. See the project's social accounts for updates.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "zuitzerland",
@@ -809,7 +808,7 @@
 			"twitter": "https://x.com/urbit"
 		},
 		"joinInfo": "Get started by acquiring an Urbit ID through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "viva-city",
@@ -838,7 +837,7 @@
 		"name": "VitaDAO",
 		"category": "digital-community",
 		"tagline": "Community-owned collective funding longevity science research",
-		"description": "VitaDAO is a decentralized autonomous organization dedicated to funding and advancing early-stage longevity science research. Since its founding, the biotech DAO has invested over $2.5 million into longevity projects, democratizing drug development through community governance.",
+		"description": "VitaDAO is a decentralized autonomous organization dedicated to funding and advancing early-stage longevity science research. It reports $4.7 million deployed across 31 projects, democratizing drug development through community governance.",
 		"founded": 2021,
 		"status": "active",
 		"location": {
@@ -853,7 +852,7 @@
 			"discord": "https://discord.gg/vitadao"
 		},
 		"joinInfo": "Acquire VITA tokens to participate in governance and funding decisions.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "forma",
@@ -882,7 +881,7 @@
 		"name": "Auroville",
 		"category": "intentional-community",
 		"tagline": "Universal township for human unity in Tamil Nadu, India",
-		"description": "Auroville is the world's largest intentional community, founded in 1968 with representatives from 124 countries. Based on the teachings of Sri Aurobindo and The Mother, it has grown from barren land to a 3,000-acre township with over 3 million trees planted, practicing non-hierarchical governance.",
+		"description": "Auroville is the world's largest intentional community, founded in 1968 with representatives from 124 countries. Based on the teachings of Sri Aurobindo and The Mother, it has grown from barren land into a township with over 3 million trees planted. In 2026 residents remained in dispute with the Auroville Foundation's administration over how the township is governed.",
 		"founded": 1968,
 		"status": "active",
 		"location": {
@@ -897,7 +896,7 @@
 			"twitter": "https://x.com/Aborville"
 		},
 		"joinInfo": "Visit as a guest, volunteer, or apply for newcomer status through their website.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "findhorn",
@@ -919,7 +918,7 @@
 			"twitter": "https://x.com/FindhornFdn"
 		},
 		"joinInfo": "Attend programs and workshops, or apply for residency through their foundation.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "damanhur",
@@ -948,7 +947,7 @@
 		"name": "Freetown Christiania",
 		"category": "intentional-community",
 		"tagline": "Self-governing anarchist commune in the heart of Copenhagen",
-		"description": "Christiania was founded in 1971 when squatters occupied an abandoned military base in Copenhagen. Now home to about 1,000 residents across 34 hectares, it operates as a self-governing community with its own flag, consensus-driven governance, and is Copenhagen's fourth largest tourist attraction.",
+		"description": "Christiania was founded in 1971 when squatters occupied an abandoned military base in Copenhagen. Home to about 1,000 residents across 34 hectares, it operates as a self-governing community with its own flag and consensus-driven governance. Residents dug up Pusher Street in 2024 to end its open drug market, and public housing for about 300 more people is planned.",
 		"founded": 1971,
 		"status": "active",
 		"location": {
@@ -962,14 +961,14 @@
 			"website": "https://www.christiania.org"
 		},
 		"joinInfo": "Visit freely; residency requires community approval and available housing.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "twin-oaks",
 		"name": "Twin Oaks",
 		"category": "intentional-community",
 		"tagline": "Income-sharing egalitarian community inspired by Walden Two",
-		"description": "Founded in 1967 and inspired by B.F. Skinner's Walden Two, Twin Oaks is one of the longest-enduring secular intentional communities in North America. About 100 people live on 450 acres in Virginia, sharing income and practicing cooperation, egalitarianism, and nonviolence.",
+		"description": "Founded in 1967 and inspired by B.F. Skinner's Walden Two, Twin Oaks is one of the longest-enduring secular intentional communities in North America. Members in rural central Virginia share income and practice cooperation, egalitarianism, and nonviolence.",
 		"founded": 1967,
 		"status": "active",
 		"location": {
@@ -978,13 +977,13 @@
 			"label": "Louisa, Virginia, USA"
 		},
 		"focus": ["egalitarianism", "income-sharing", "sustainability"],
-		"size": "100+ residents",
+		"size": "85 adults and 15 children",
 		"links": {
 			"website": "https://www.twinoaks.org",
 			"twitter": "https://x.com/TwinOaksCmty"
 		},
 		"joinInfo": "Apply for a visitor period, then membership if mutually agreeable.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "dancing-rabbit",
@@ -1006,7 +1005,7 @@
 			"twitter": "https://x.com/DancingRabbitEC"
 		},
 		"joinInfo": "Visit through their visitor program, then apply for residency.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "neom-the-line",
@@ -1071,16 +1070,16 @@
 			"website": "https://ourworld.tf"
 		},
 		"joinInfo": "Apply for electronic residency through the Dunia Cyber City portal.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "konza-technopolis",
 		"name": "Konza Technopolis",
 		"category": "special-economic-zone",
 		"tagline": "Africa's Silicon Savannah smart city in Kenya",
-		"description": "Konza Technopolis is a $14.5 billion smart city project 60km south of Nairobi, Kenya. As a gazetted Special Economic Zone, it's East Africa's largest innovation hub, featuring data centers, tech campuses, and BPO facilities. The 5,000-acre master-planned city aims to drive Kenya's digital economy transformation.",
+		"description": "Konza Technopolis is a smart city project south of Nairobi, Kenya, and a gazetted Special Economic Zone. Phase One has been commissioned and is operational, with at least 30 companies working on site and about 80 per cent of the phase committed to investors as of August 2026.",
 		"founded": 2013,
-		"status": "forming",
+		"status": "active",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [-1.7500, 37.1333],
@@ -1093,7 +1092,7 @@
 			"twitter": "https://x.com/KonzaTech"
 		},
 		"joinInfo": "Explore investment and residency opportunities through the Konza website.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "stead",
@@ -1102,7 +1101,7 @@
 		"tagline": "Building regenerative villages across the Americas",
 		"description": "Stead is developing a network of regenerative villages focused on sustainable living, permaculture, and community resilience. The project combines traditional village design with modern technology to create thriving local economies.",
 		"founded": 2022,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [9.7489, -83.7534],
@@ -1111,11 +1110,10 @@
 		"focus": ["regeneration", "permaculture", "sustainability"],
 		"size": "500+ community members",
 		"links": {
-			"website": "https://www.buildstead.com",
 			"twitter": "https://x.com/buildstead"
 		},
-		"joinInfo": "Apply through their website for village residency or membership.",
-		"lastUpdated": "2025-01-25"
+		"joinInfo": "No working website at last check. See the project's social accounts for updates.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "pop-up-city-asia",
@@ -1158,7 +1156,7 @@
 			"twitter": "https://x.com/RadxChange"
 		},
 		"joinInfo": "Join through their website, attend events, or participate in working groups.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "common-ground",
@@ -1188,7 +1186,7 @@
 		"tagline": "Month-long coliving experiences for remote workers in Europe",
 		"description": "Pop Village creates temporary coliving communities in beautiful European locations, bringing together remote workers and digital nomads for month-long experiences. Each village focuses on work, wellness, and community building.",
 		"founded": 2021,
-		"status": "active",
+		"status": "inactive",
 		"location": {
 			"hasPhysical": true,
 			"coordinates": [41.9028, 12.4964],
@@ -1197,11 +1195,10 @@
 		"focus": ["remote-work", "coliving", "community"],
 		"size": "50-100 per village",
 		"links": {
-			"website": "https://www.popvillage.co",
 			"twitter": "https://x.com/popvillage"
 		},
-		"joinInfo": "Apply through their website for upcoming villages.",
-		"lastUpdated": "2025-01-25"
+		"joinInfo": "No working website at last check. See the project's social accounts for updates.",
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "free-state-project",
@@ -1223,7 +1220,7 @@
 			"twitter": "https://x.com/FreeStateNH"
 		},
 		"joinInfo": "Sign the statement of intent on fsp.org and plan your move to New Hampshire.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "penadexo",
@@ -1244,7 +1241,7 @@
 			"website": "https://www.freecommune.org"
 		},
 		"joinInfo": "Visit their website to learn about residency and volunteer opportunities.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "liberstad",
@@ -1266,7 +1263,7 @@
 			"twitter": "https://x.com/liberstadcity"
 		},
 		"joinInfo": "Apply for membership and land purchase through their website.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "sark",
@@ -1287,7 +1284,7 @@
 			"website": "https://www.sark.co.uk"
 		},
 		"joinInfo": "Research residency requirements; no income tax but property-based levies apply.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2026-11-28"
 	},
 	{
 		"slug": "small-farm-cities",
