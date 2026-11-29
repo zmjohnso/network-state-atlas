@@ -23,6 +23,19 @@ export interface CommunityLinks {
 	github?: string;
 }
 
+export type WayLevel = 'online' | 'try' | 'stay' | 'relocate';
+
+/** One route into a community, grouped by the commitment it asks. */
+export interface Way {
+	level: WayLevel;
+	summary: string;
+	url: string; // supports the claim and is where to act
+	checked: string; // YYYY-MM-DD the page was read
+	start?: string;
+	end?: string;
+	place?: string;
+}
+
 export interface Community {
 	slug: string;
 	name: string;
@@ -37,7 +50,16 @@ export interface Community {
 	links: CommunityLinks;
 	joinInfo: string;
 	lastUpdated: string;
+	ways?: Way[];
 }
+
+// Keys are in level order, from least to most commitment
+export const LEVEL_LABELS: Record<WayLevel, string> = {
+	online: 'Join online',
+	try: 'Try it',
+	stay: 'Stay a while',
+	relocate: 'Relocate'
+};
 
 export const CATEGORY_LABELS: Record<CategoryType, string> = {
 	'network-state': 'Network State',
