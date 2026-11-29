@@ -40,6 +40,7 @@
 	<header class="header">
 		<a href="/" class="logo">Network State Atlas</a>
 		<nav class="nav">
+			<a href="/ways-out">Ways out</a>
 			<a href="/directory">Directory</a>
 			<a href="/submit">Submit</a>
 			<a href="/about">About</a>
@@ -133,5 +134,18 @@
 	.icon {
 		width: 18px;
 		height: 18px;
+	}
+
+	/* Logo above the links; --header-height grows to match in app.css */
+	@media (max-width: 600px) {
+		.header {
+			flex-direction: column;
+			justify-content: center;
+			gap: 0.25rem;
+		}
+
+		.nav {
+			gap: 1rem;
+		}
 	}
 </style>
