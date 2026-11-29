@@ -20,9 +20,14 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:locale" content="en_US" />
+	<meta property="og:image" content="{BASE_URL}/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={SITE_NAME} />
 
 	<!-- Twitter Card defaults -->
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="{BASE_URL}/og-image.png" />
 
 	<!-- Umami Analytics -->
 	{#if PUBLIC_UMAMI_WEBSITE_ID}
