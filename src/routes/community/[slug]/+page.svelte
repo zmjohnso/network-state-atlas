@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { CATEGORY_LABELS, CATEGORY_COLORS, LEVEL_LABELS, STATUS_LABELS, type WayLevel } from '$lib/types';
-	import { groupRoutes, localDate } from '$lib/ways';
+	import { groupRoutes, localDate, timingOf } from '$lib/ways';
 	import MiniMap from '$lib/components/MiniMap.svelte';
 	import RouteCard from '$lib/components/RouteCard.svelte';
 	import type { PageData } from './$types';
@@ -17,6 +17,10 @@
 
 	// Empty for inactive communities and for those not yet mapped
 	$: wayGroups = Object.entries(groupRoutes([community], today)).filter(([, routes]) => routes.length > 0);
+	// Join instructions are only dropped while some route may still be open
+	$: showJoinInfo = wayGroups.every(([, routes]) =>
+		routes.every(({ way }) => today !== null && timingOf(way, today) === 'past')
+	);
 
 	$: editUrl = `https://github.com/zmjohnso/network-state-atlas/issues/new?${new URLSearchParams({
 		title: `Edit: ${community.name}`,
@@ -130,8 +134,9 @@
 						{/each}
 					</div>
 				{/each}
-			{:else}
-				<h2>Get Involved</h2>
+			{/if}
+			{#if showJoinInfo}
+				<h2 class:after-routes={wayGroups.length > 0}>Get Involved</h2>
 				<p>{community.joinInfo}</p>
 			{/if}
 			{#if community.links.website}
@@ -216,6 +221,10 @@
 	h2 {
 		font-size: 1.125rem;
 		margin: 0 0 0.75rem 0;
+	}
+
+	.after-routes {
+		margin-top: 1.5rem;
 	}
 
 	h3 {

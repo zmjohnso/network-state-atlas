@@ -173,6 +173,11 @@ async function checkProfiles() {
 	check('profile routes are dated against today', current.text.includes('Happening now'), current.text);
 	check('the website button stays', current.website, current.text);
 
+	await visit('/community/past');
+	const past = await read();
+	check('a profile whose routes have all ended keeps its join instructions',
+		past.page.includes('Join instructions for Past') && past.text.includes('Last held Jun 2026'), past.text);
+
 	await visit('/community/blank');
 	const blank = await read();
 	check('a profile without routes shows join instructions', blank.page.includes('Join instructions for Blank') && !blank.page.includes('Ways in'), blank.text);
