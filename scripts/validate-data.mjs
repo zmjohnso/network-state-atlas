@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CATEGORY_LABELS, STATUS_LABELS } from '../src/lib/types.ts';
+import { CATEGORY_LABELS, LEVEL_LABELS, STATUS_LABELS } from '../src/lib/types.ts';
 
 const DATA_FILE = fileURLToPath(new URL('../src/lib/data/communities.json', import.meta.url));
 const TEXT_FIELDS = ['name', 'tagline', 'description', 'size', 'joinInfo'];
+// Longest temporary route that counts as "try" rather than "stay", counting both end days
+const TRY_MAX_DAYS = 42;
+const WAY_FIELDS = ['level', 'summary', 'url', 'checked', 'start', 'end', 'place'];
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
@@ -27,6 +30,44 @@ function isCoordinates(value) {
 
 function isWebUrl(value) {
 	return typeof value === 'string' && /^https?:\/\//.test(value) && URL.canParse(value);
+}
+
+function checkWay(way, name, fail) {
+	if (!isObject(way)) {
+		fail(`${name} must be an object`);
+		return;
+	}
+
+	for (const key of Object.keys(way)) {
+		if (!WAY_FIELDS.includes(key)) fail(`${name}.${key} is not a known field`);
+	}
+
+	const { level, summary, url, checked, start, end, place } = way;
+	if (!Object.hasOwn(LEVEL_LABELS, level)) fail(`${name}.level is unknown: "${level}"`);
+	if (!isText(summary)) fail(`${name}.summary must be non-empty text`);
+	if (!isWebUrl(url)) fail(`${name}.url must be an http(s) URL`);
+	if (!isDate(checked)) fail(`${name}.checked must be a real date as YYYY-MM-DD`);
+	if (place !== undefined && !isText(place)) fail(`${name}.place must be non-empty text`);
+
+	if (start === undefined && end === undefined) return;
+	if (start === undefined || end === undefined) {
+		fail(`${name} needs both start and end, or neither`);
+	} else if (level !== 'try' && level !== 'stay') {
+		fail(`${name}: only try and stay routes can have dates`);
+	} else if (!isDate(start) || !isDate(end)) {
+		if (!isDate(start)) fail(`${name}.start must be a real date as YYYY-MM-DD`);
+		if (!isDate(end)) fail(`${name}.end must be a real date as YYYY-MM-DD`);
+	} else if (end < start) {
+		fail(`${name}: end is before start`);
+	} else {
+		const days = (Date.parse(end) - Date.parse(start)) / 86_400_000 + 1;
+		if (level === 'try' && days > TRY_MAX_DAYS) {
+			fail(`${name}: try routes last at most ${TRY_MAX_DAYS} days, this is ${days}`);
+		}
+		if (level === 'stay' && days <= TRY_MAX_DAYS) {
+			fail(`${name}: stay routes last more than ${TRY_MAX_DAYS} days, this is ${days}`);
+		}
+	}
 }
 
 /** Returns a list of problems; an empty list means the data is valid. */
@@ -60,6 +101,11 @@ export function validateCommunities(communities) {
 		if (!Number.isInteger(c.founded)) fail('founded must be a whole year');
 		if (!isDate(c.lastUpdated)) fail('lastUpdated must be a real date as YYYY-MM-DD');
 		if (!Array.isArray(c.focus) || !c.focus.every(isText)) fail('focus must be a list of text');
+
+		if (c.ways !== undefined) {
+			if (!Array.isArray(c.ways)) fail('ways must be a list');
+			else c.ways.forEach((way, i) => checkWay(way, `ways[${i}]`, fail));
+		}
 
 		if (!isObject(c.location)) {
 			fail('location must be an object');

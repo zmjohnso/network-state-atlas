@@ -10,6 +10,12 @@
 	color-scheme: light dark;
 }
 
+@media (max-width: 600px) {
+	:root {
+		--header-height: 92px;
+	}
+}
+
 [data-theme="dark"] {
 	--color-bg: #0f172a;
 	--color-text: #f1f5f9;
@@ -71,6 +77,16 @@ button {
 	border-radius: 4px;
 	font-size: 11px;
 	margin-bottom: 8px;
+}
+
+.popup-status {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 7px;
+	border: 1px solid var(--color-text-muted);
+	border-radius: 4px;
+	color: var(--color-text-muted);
+	font-size: 11px;
 }
 
 .popup-title {

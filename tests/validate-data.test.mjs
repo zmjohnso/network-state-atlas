@@ -92,3 +92,51 @@ test('reports a missing location or links object instead of crashing', () => {
 	rejects({ links: undefined }, /links/);
 	assert.match(validateCommunities([null]).join('\n'), /object/);
 });
+
+const way = { level: 'try', summary: 'A week in town', url: 'https://example.com/visit', checked: '2026-11-28' };
+const withWay = (changes) => ({ ways: [{ ...way, ...changes }] });
+
+test('accepts no ways, an empty list, and a valid route', () => {
+	for (const changes of [{}, { ways: [] }, withWay({})]) assert.deepEqual(errorsFor(changes), []);
+});
+
+test('rejects ways that are not a list of objects', () => {
+	rejects({ ways: {} }, /ways must be a list/);
+	rejects({ ways: [null] }, /ways\[0\]/);
+});
+
+test('rejects a route missing or misusing a required field', () => {
+	rejects(withWay({ level: 'visit' }), /ways\[0\]\.level/);
+	rejects(withWay({ level: 'toString' }), /ways\[0\]\.level/);
+	rejects(withWay({ summary: ' ' }), /ways\[0\]\.summary/);
+	rejects(withWay({ url: 'javascript:alert(1)' }), /ways\[0\]\.url/);
+	rejects(withWay({ checked: undefined }), /ways\[0\]\.checked/);
+	rejects(withWay({ place: '' }), /ways\[0\]\.place/);
+});
+
+test('rejects a field a route does not have, such as a typo', () => {
+	rejects(withWay({ palce: 'Town' }), /ways\[0\]\.palce is not a known field/);
+	assert.deepEqual(errorsFor(withWay({ place: 'Town' })), []);
+});
+
+test('rejects half-present, impossible or reversed dates', () => {
+	rejects(withWay({ start: '2027-03-23' }), /start and end/);
+	rejects(withWay({ end: '2027-03-30' }), /start and end/);
+	rejects(withWay({ start: '2027-02-30', end: '2027-03-02' }), /ways\[0\]\.start/);
+	rejects(withWay({ start: '2027-03-30', end: '2027-03-23' }), /end is before start/);
+});
+
+test('rejects dates on online and relocate routes', () => {
+	for (const level of ['online', 'relocate']) {
+		rejects(withWay({ level, start: '2027-03-01', end: '2027-03-02' }), /only try and stay/);
+	}
+});
+
+test('try allows up to 42 days and stay needs more, counting both end days', () => {
+	const fortyTwo = { start: '2027-03-01', end: '2027-04-11' };
+	const fortyThree = { start: '2027-03-01', end: '2027-04-12' };
+	assert.deepEqual(errorsFor(withWay(fortyTwo)), []);
+	rejects(withWay(fortyThree), /42 days/);
+	assert.deepEqual(errorsFor(withWay({ level: 'stay', ...fortyThree })), []);
+	rejects(withWay({ level: 'stay', ...fortyTwo }), /42 days/);
+});

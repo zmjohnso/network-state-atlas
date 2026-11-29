@@ -11,6 +11,7 @@ export const GET: RequestHandler = async () => {
 
 	const staticPages: { path: string; priority: string; changefreq: string; lastmod?: string }[] = [
 		{ path: '', priority: '1.0', changefreq: 'weekly' },
+		{ path: '/ways-out', priority: '0.9', changefreq: 'weekly' },
 		{ path: '/directory', priority: '0.9', changefreq: 'weekly' },
 		{ path: '/about', priority: '0.7', changefreq: 'monthly' },
 		{ path: '/submit', priority: '0.5', changefreq: 'monthly' }

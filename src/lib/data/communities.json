@@ -19,7 +19,21 @@
 			"twitter": "https://x.com/prosperaglobal"
 		},
 		"joinInfo": "Apply for residency or e-residency through their website. Visit for tours and events.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Visit Roatán, book your own accommodation and join a community event to meet the team.",
+				"url": "https://prospera.co/en/visit",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Relocation package including Honduran and Próspera residency, offered through a third party. No price is listed on this page.",
+				"url": "https://prospera.co/en/visit",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "cabin",
@@ -131,7 +145,16 @@
 			"twitter": "https://x.com/balajis"
 		},
 		"joinInfo": "Apply through the Network School website for admission.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "stay",
+				"summary": "Apply to live at the campus. Listed at less than $1,000 a month including housing, food, gym and coworking. No length of stay is stated.",
+				"url": "https://ns.com/apply",
+				"checked": "2026-11-28",
+				"place": "Astana, Kazakhstan"
+			}
+		]
 	},
 	{
 		"slug": "satoshi-island",
@@ -286,7 +309,18 @@
 			"twitter": "https://x.com/EdgeEsmeralda"
 		},
 		"joinInfo": "Apply through their ticketing platform for upcoming events.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Month-long popup village that sold weekly or monthly tickets. Accommodation and meals cost extra.",
+				"url": "https://www.edgeesmeralda.com",
+				"checked": "2026-11-28",
+				"start": "2026-05-30",
+				"end": "2026-06-27",
+				"place": "Healdsburg, California"
+			}
+		]
 	},
 	{
 		"slug": "edge-city",
@@ -308,7 +342,27 @@
 			"twitter": "https://x.com/JoinEdgeCity"
 		},
 		"joinInfo": "Apply for upcoming popup villages through the Edge City website.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Seven-night trip including the Bhutan Innovation Festival. Apply through Abroad. $6,000 shared or $7,250 single, airfare extra.",
+				"url": "https://www.edgecity.live/bhutan2026",
+				"checked": "2026-11-28",
+				"start": "2027-03-23",
+				"end": "2027-03-30",
+				"place": "Paro and Thimphu, Bhutan"
+			},
+			{
+				"level": "try",
+				"summary": "Popup village. Entry was by application.",
+				"url": "https://www.edgecity.live/india26",
+				"checked": "2026-11-28",
+				"start": "2026-10-11",
+				"end": "2026-11-01",
+				"place": "Mandrem, Goa, India"
+			}
+		]
 	},
 	{
 		"slug": "ipe-city",
@@ -547,7 +601,18 @@
 			"twitter": "https://x.com/VitalistBay"
 		},
 		"joinInfo": "Apply through their website for upcoming events.",
-		"lastUpdated": "2026-11-22"
+		"lastUpdated": "2026-11-22",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Four-day longevity festival. The all-access pass was listed at $1,075.",
+				"url": "https://bookvitalistbay.vitalismfoundation.org/book",
+				"checked": "2026-11-28",
+				"start": "2026-05-14",
+				"end": "2026-05-17",
+				"place": "Berkeley, California"
+			}
+		]
 	},
 	{
 		"slug": "kift",
@@ -830,7 +895,18 @@
 			"twitter": "https://x.com/JoinVivaCity"
 		},
 		"joinInfo": "Join through their website.",
-		"lastUpdated": "2025-01-24"
+		"lastUpdated": "2025-01-24",
+		"ways": [
+			{
+				"level": "stay",
+				"summary": "Popup village of about six and a half weeks. You applied and needed approval. Full access was listed at $1,900.",
+				"url": "https://luma.com/viva-frontier-tower",
+				"checked": "2026-11-28",
+				"start": "2025-06-20",
+				"end": "2025-08-04",
+				"place": "San Francisco, California"
+			}
+		]
 	},
 	{
 		"slug": "vitadao",
@@ -896,7 +972,27 @@
 			"twitter": "https://x.com/Aborville"
 		},
 		"joinInfo": "Visit as a guest, volunteer, or apply for newcomer status through their website.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Stay in a registered guesthouse. Guests are asked to contribute Rs 150 per adult per day.",
+				"url": "https://auroville.org/page/guest-contribution",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "stay",
+				"summary": "Volunteer for at least three months, planning to cover your own living costs. Apply by email to the admissions registry.",
+				"url": "https://auroville.org/page/joining-auroville-the-process",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Join as a resident: volunteer for at least three months, then spend a year as a Newcomer. Needs committee review and Auroville Foundation approval.",
+				"url": "https://auroville.org/page/joining-auroville-the-process",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "findhorn",
@@ -918,7 +1014,36 @@
 			"twitter": "https://x.com/FindhornFdn"
 		},
 		"joinInfo": "Attend programs and workshops, or apply for residency through their foundation.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "online",
+				"summary": "Free weekday meditation at 9am UK time and twice-monthly group calls. Contributions are optional.",
+				"url": "https://www.findhorn.org",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Visit for the day or longer. Book accommodation with local providers.",
+				"url": "https://www.visitecovillagefindhorn.uk/visit-us",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Residential programmes of about a week, including meals and accommodation, listed with dates into 2027. Register online.",
+				"url": "https://www.findhorn.org",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Experience Week of community living, £775 to £935 on a tiered scale. Register online.",
+				"url": "https://findhorn-foundation.secure.retreat.guru/experience-week-from-i-to-we-dec",
+				"checked": "2026-11-28",
+				"start": "2026-12-13",
+				"end": "2026-12-18",
+				"place": "Findhorn, Scotland"
+			}
+		]
 	},
 	{
 		"slug": "damanhur",
@@ -940,7 +1065,33 @@
 			"twitter": "https://x.com/damaborgo"
 		},
 		"joinInfo": "Visit for tours of the Temples, attend courses, or inquire about citizenship.",
-		"lastUpdated": "2025-01-25"
+		"lastUpdated": "2025-01-25",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Visit for half a day to three days. Booking ahead is strongly recommended.",
+				"url": "https://damanhur.org/discover-damanhur/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Ten-day Community Life Campus, €700 without food, lodging or transport. Sessions listed for March, May, July and October 2027.",
+				"url": "https://damanhur.org/community-life-campus/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "New Life 28-day residential immersion, €1,200 plus €600 to €800 room and board. Interview and health checks. Sessions in June and September 2027.",
+				"url": "https://damanhur.org/new-life/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Citizenship path of six to eighteen months, with online lessons and practice in a community, before choosing a type of citizenship.",
+				"url": "https://damanhur.org/becoming-a-citizen-of-damanhur/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "christiania",
@@ -961,7 +1112,15 @@
 			"website": "https://www.christiania.org"
 		},
 		"joinInfo": "Visit freely; residency requires community approval and available housing.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "relocate",
+				"summary": "Apply for an advertised home; the local area meets applicants and decides. One listing quoted rent of 1,588 kr per adult plus 40.22 kr per square metre a month. In Danish.",
+				"url": "https://www.christiania.org/info/ledige-boliger/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "twin-oaks",
@@ -983,7 +1142,27 @@
 			"twitter": "https://x.com/TwinOaksCmty"
 		},
 		"joinInfo": "Apply for a visitor period, then membership if mutually agreeable.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Saturday tour, offered on some Saturdays. Book ahead.",
+				"url": "https://www.twinoaks.org",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "try",
+				"summary": "Three-week visitor program with 38.5 work hours a week, $50 to $250 sliding scale. Write a letter of introduction first. Sessions listed from January to November 2027.",
+				"url": "https://www.twinoakscommunity.org/twinoaks-visits-60/visit-tour/visitor-program",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Apply for membership after completing the three-week visit, which is required.",
+				"url": "https://www.twinoakscommunity.org/twinoaks-visits-60/visit-tour/visitor-program",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "dancing-rabbit",
@@ -1005,7 +1184,21 @@
 			"twitter": "https://x.com/DancingRabbitEC"
 		},
 		"joinInfo": "Visit through their visitor program, then apply for residency.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "try",
+				"summary": "Visitor program of one or two weeks with meals and camping, $497 to $1,097 on a tiered scale. Apply for sessions listed in April, June and late August 2027.",
+				"url": "https://www.dancingrabbit.org/visit/",
+				"checked": "2026-11-28"
+			},
+			{
+				"level": "relocate",
+				"summary": "Visit, send a letter of intent and interview, then live there six months as a resident before applying for membership.",
+				"url": "https://www.dancingrabbit.org/ecovillage-life/residency-membership/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "neom-the-line",
@@ -1241,7 +1434,15 @@
 			"website": "https://www.freecommune.org"
 		},
 		"joinInfo": "Visit their website to learn about residency and volunteer opportunities.",
-		"lastUpdated": "2026-11-28"
+		"lastUpdated": "2026-11-28",
+		"ways": [
+			{
+				"level": "relocate",
+				"summary": "Contact the commune about joining them in the village. No process or cost is published.",
+				"url": "https://www.freecommune.org/contact-us/",
+				"checked": "2026-11-28"
+			}
+		]
 	},
 	{
 		"slug": "liberstad",
