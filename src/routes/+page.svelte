@@ -108,11 +108,9 @@
 </div>
 
 <style>
+	/* Fills the space the layout leaves below the header */
 	.map-page {
-		position: fixed;
-		top: var(--header-height);
-		left: 0;
-		right: 0;
-		bottom: 0;
+		position: absolute;
+		inset: 0;
 	}
 </style>

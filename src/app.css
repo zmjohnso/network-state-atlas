@@ -6,14 +6,7 @@
 	--color-primary: #3b82f6;
 	--color-primary-hover: #2563eb;
 	--font-sans: system-ui, -apple-system, sans-serif;
-	--header-height: 56px;
 	color-scheme: light dark;
-}
-
-@media (max-width: 600px) {
-	:root {
-		--header-height: 92px;
-	}
 }
 
 [data-theme="dark"] {

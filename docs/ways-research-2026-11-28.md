@@ -43,3 +43,45 @@ The first three may render their content with JavaScript, so a person with a bro
 
 ## Worth a look
 `zuzalu` and `pop-up-city-asia` are still `active` with no readable route. `viva-city` is `forming` but its website returns error 522.
+
+## Second pass, 2026-11-28: the remaining 41
+
+44 routes added to 30 communities. Together with the first pass, 43 of 54 non-inactive communities now have at least one route. Statuses and `lastUpdated` were not changed.
+
+How pages were read: page-fetching agents read and quoted them. Sites that returned an empty JavaScript page (Ipê City, Zuitzerland, Liberland) were rendered in a headless browser. All 40 distinct new source URLs were then fetched again and searched for key words from each summary; Closer's chat link was confirmed separately. For a few pages (for example Afropolitan and Sark accommodation) those words are generic, so that second check is weak.
+
+### What counted as a route
+Something a person can do now, or a dated edition. Left out: investor and company routes, newsletter sign-ups, buying a token as an investment, and moves or homes that are announced but not open.
+
+### Routes added
+praxis, culdesac, afropolitan, liberland (incl. two dated December 2026 events), city-of-telosa, ipe-city (April 2027 village), infinita, moondao, blue-frontier, montelibero, dont-die, plumia (incl. past May 2026 summit), logos, free-madeira, spectra, cohere, porta-norte, tamera, ciudad-morazan, itana, closer, urbit, vitadao, forma, radicalxchange, free-state-project, liberstad, sark, small-farm-cities, zuitzerland (past May 2025 residency). Each route's source URL is in `communities.json`.
+
+### No route added (11)
+| Entry | Why |
+|---|---|
+| zuzalu | The rendered site is a directory of other spaces, with no stated way to join |
+| satoshi-island | Connection fails with a TLS error |
+| citydao | Connection refused |
+| gelephu-mindfulness-city | Only a volunteer day that has passed |
+| embassy-network | Site says it is being rebuilt |
+| neom-the-line | Newsletter sign-up only |
+| catawba-digital-economic-zone | Company registration only |
+| dunia-cyber-city | Partner site does not mention it |
+| konza-technopolis | Site visit booking refuses access; website link since removed |
+| pop-up-city-asia | Certificate does not match the domain |
+| common-ground | Certificate cannot be verified |
+
+### Judgment calls to review
+- Judged from thin pages: dont-die (terms unreadable), closer (a chat aimed at village founders), forma (no year, and "coming soon"), ciudad-morazan and montelibero's relocation page (undated or from 2022), small-farm-cities (no year).
+- Liberstad's standard membership is under "Try it" because it offers visits and only "residency eligibility".
+- Infinita's yearly pass is under "Stay a while".
+- Cohere's summary notes that contributing members can be issued securities.
+
+### Site problems found
+- **Konza's website (`konza.go.ke`) is treated as compromised** and its link was removed. On 2026-11-28 its homepage source held links to gambling sites positioned off screen, which a visitor would not see. Do not fetch it again until the maintainer has cleared it.
+
+### Data to revisit (not changed)
+- moondao lists "5,000+ members"; its join page shows about 267 citizens.
+- forma's location omits the residency in Bath, England.
+- itana's own pages give both 2026 and 2027 for first residents.
+- infinita's description was corrected: stays in the city are still offered.
