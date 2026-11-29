@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { CATEGORY_LABELS, CATEGORY_COLORS, LEVEL_LABELS, STATUS_LABELS, type WayLevel } from '$lib/types';
 	import { groupRoutes, localDate, timingOf } from '$lib/ways';
+	import { taggedUrl, trackOutbound } from '$lib/outbound';
 	import MiniMap from '$lib/components/MiniMap.svelte';
 	import RouteCard from '$lib/components/RouteCard.svelte';
 	import type { PageData } from './$types';
@@ -141,7 +142,13 @@
 				<p>{community.joinInfo}</p>
 			{/if}
 			{#if community.links.website}
-				<a href={community.links.website} target="_blank" rel="noopener" class="cta">
+				<a
+					href={taggedUrl(community.links.website)}
+					target="_blank"
+					rel="noopener"
+					class="cta"
+					use:trackOutbound={{ community: community.slug, kind: 'website' }}
+				>
 					Visit Website →
 				</a>
 			{/if}
@@ -151,19 +158,19 @@
 			<h2>Links</h2>
 			<div class="link-list">
 				{#if community.links.website}
-					<a href={community.links.website} target="_blank" rel="noopener">Website</a>
+					<a href={taggedUrl(community.links.website)} target="_blank" rel="noopener" use:trackOutbound={{ community: community.slug, kind: 'website' }}>Website</a>
 				{/if}
 				{#if community.links.twitter}
-					<a href={community.links.twitter} target="_blank" rel="noopener">Twitter</a>
+					<a href={community.links.twitter} target="_blank" rel="noopener" use:trackOutbound={{ community: community.slug, kind: 'twitter' }}>Twitter</a>
 				{/if}
 				{#if community.links.discord}
-					<a href={community.links.discord} target="_blank" rel="noopener">Discord</a>
+					<a href={community.links.discord} target="_blank" rel="noopener" use:trackOutbound={{ community: community.slug, kind: 'discord' }}>Discord</a>
 				{/if}
 				{#if community.links.telegram}
-					<a href={community.links.telegram} target="_blank" rel="noopener">Telegram</a>
+					<a href={community.links.telegram} target="_blank" rel="noopener" use:trackOutbound={{ community: community.slug, kind: 'telegram' }}>Telegram</a>
 				{/if}
 				{#if community.links.github}
-					<a href={community.links.github} target="_blank" rel="noopener">GitHub</a>
+					<a href={community.links.github} target="_blank" rel="noopener" use:trackOutbound={{ community: community.slug, kind: 'github' }}>GitHub</a>
 				{/if}
 			</div>
 		</div>

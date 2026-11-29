@@ -32,7 +32,12 @@
 
 	<!-- Umami Analytics -->
 	{#if env.PUBLIC_UMAMI_WEBSITE_ID}
-		<script defer src="https://cloud.umami.is/script.js" data-website-id={env.PUBLIC_UMAMI_WEBSITE_ID}></script>
+		<script
+			defer
+			src="https://cloud.umami.is/script.js"
+			data-website-id={env.PUBLIC_UMAMI_WEBSITE_ID}
+			data-domains="networkstateatlas.com,www.networkstateatlas.com"
+		></script>
 	{/if}
 </svelte:head>
 

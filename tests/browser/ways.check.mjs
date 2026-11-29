@@ -17,6 +17,7 @@ const PORT = 4398;
 const DEBUG_PORT = 9334;
 const BASE = `http://localhost:${PORT}`;
 const LONG_WORD = 'x'.repeat(120);
+const TAG = '?utm_source=networkstateatlas.com';
 
 const route = (extra = {}) => ({
 	level: 'try', summary: 'A visit', url: 'https://example.com/visit', checked: '2026-11-28', ...extra
@@ -39,7 +40,11 @@ const fixture = [
 	place('Current', [
 		dated('2027-03-23', '2027-03-30', { summary: 'Current village', place: 'Elsewhere', url: 'https://example.com/current' }),
 		route({ level: 'online', summary: 'Current online' })
-	], 'active', { location: { hasPhysical: true, coordinates: [40, -100], label: 'There' } }),
+	], 'active', {
+		location: { hasPhysical: true, coordinates: [40, -100], label: 'There' },
+		links: { website: 'https://example.com', twitter: 'https://x.com/example', discord: 'https://discord.gg/example',
+			telegram: 'https://t.me/example', github: 'https://github.com/example' }
+	}),
 	place('Ending', [dated('2027-03-01', '2027-03-25')]),
 	place('Stale', [route({ level: 'relocate', checked: '2025-01-01' })]),
 	place('Gone', [route({ summary: 'Gone route' })], 'inactive', {
@@ -71,7 +76,7 @@ function buildSite() {
 	symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
 	writeFileSync(join(dir, 'src/lib/data/communities.json'), JSON.stringify(fixture));
 	// Fixed so that which fixture editions had ended at build time never depends on the real date
-	execFileSync('npm', ['run', 'build'], { cwd: dir, stdio: 'pipe', env: { ...process.env, ATLAS_BUILT_ON: '2026-11-28' } });
+	execFileSync('npm', ['run', 'build'], { cwd: dir, stdio: 'pipe', env: { ...process.env, ATLAS_BUILT_ON: '2026-11-28', PUBLIC_UMAMI_WEBSITE_ID: 'test-site' } });
 	return dir;
 }
 
@@ -136,7 +141,7 @@ async function checkWaysPage() {
 	const current = tryCards.find((c) => c.name === 'Current');
 	check('a card shows summary, dates, place and checked source',
 		['Current village', 'Mar 23 to 30, 2027', 'Elsewhere', 'Source', 'checked Nov 28, 2026', 'Popup City'].every((part) => text('Current').includes(part)) &&
-		current?.source === 'https://example.com/current', `${text('Current')} ${current?.source}`);
+		current?.source === `https://example.com/current${TAG}`, `${text('Current')} ${current?.source}`);
 
 	const stale = (await cards('relocate'))[0]?.text ?? '';
 	check('an old check is flagged', stale.includes('Not checked recently'), stale);
@@ -201,6 +206,71 @@ async function checkProfiles() {
 	await visit('/community/gone');
 	const gone = await read();
 	check('an inactive profile shows no ways in', gone.page.includes('Inactive') && !gone.page.includes('Ways in') && !gone.page.includes('Gone route'), gone.text);
+}
+
+// Records what would be sent, and stops external links from opening once it has noted
+// whether the site itself cancelled them
+const watchClicks = () => js(`(() => {
+	window.sent = []; window.prevented = [];
+	window.umami = { track: (name, data) => window.sent.push([name, data]) };
+	for (const type of ['click', 'auxclick']) window.addEventListener(type, (event) => {
+		if (!event.target.closest('a[target="_blank"]')) return;
+		window.prevented.push(event.defaultPrevented);
+		event.preventDefault();
+	});
+})()`);
+
+const fire = (selector, type = 'click', button = 0) => js(`(() => {
+	window.sent = []; window.prevented = [];
+	document.querySelector(${JSON.stringify(selector)}).dispatchEvent(
+		new MouseEvent('${type}', { bubbles: true, cancelable: true, button: ${button} }));
+	return { sent: window.sent, prevented: window.prevented };
+})()`);
+
+async function checkOutbound() {
+	const expect = async (name, data, ...args) => {
+		const got = await fire(...args);
+		const wanted = { sent: data ? [['outbound-click', data]] : [], prevented: [false] };
+		check(name, same(got, wanted), JSON.stringify(got));
+	};
+	const website = { community: 'current', kind: 'website' };
+
+	await visit('/community/current');
+	await watchClicks();
+	await expect('the website button is counted', website, '.cta');
+	for (const [i, kind] of ['website', 'twitter', 'discord', 'telegram', 'github'].entries()) {
+		await expect(`the ${kind} link is counted`, { community: 'current', kind }, `.link-list a:nth-child(${i + 1})`);
+	}
+	await expect('a profile route is counted', { community: 'current', kind: 'route', level: 'online' }, '.route a[href*="/visit?"]');
+	await expect('suggest an edit is not counted', null, '.meta a');
+	await expect('a middle click is counted', website, '.cta', 'auxclick', 1);
+	const right = await fire('.cta', 'auxclick', 2);
+	check('a right click is not counted', right.sent.length === 0, JSON.stringify(right));
+
+	await js(`(() => {
+		const a = Object.assign(document.createElement('a'), { href: '/community/past', id: 'hop' });
+		document.querySelector('main').append(a);
+		a.click();
+	})()`);
+	await wait(1200);
+	check('moving between profiles needs no page load', await js(`location.pathname === '/community/past' && Array.isArray(window.sent)`));
+	await expect('a click after moving counts the new community', { community: 'past', kind: 'website' }, '.cta');
+
+	await js(`delete window.umami`);
+	await expect('a link works without Umami', null, '.cta');
+
+	await visit('/ways-out');
+	await watchClicks();
+	await expect('a Ways out route is counted', { community: 'current', kind: 'route', level: 'try' },
+		'section[data-level="try"] a[href*="/current?"]');
+
+	const html = await (await fetch(`${BASE}/community/current`)).text();
+	check('built website links are tagged', html.split(`href="https://example.com${TAG}"`).length === 3);
+	check('built route links are tagged', html.includes(`href="https://example.com/current${TAG}"`));
+	check('built social links are untagged', ['https://x.com/example', 'https://discord.gg/example', 'https://t.me/example', 'https://github.com/example']
+		.every((url) => html.includes(`href="${url}"`)));
+	check('structured data is untagged', html.includes('"url":"https://example.com"'));
+	check('Umami counts only the real site', html.includes('data-domains="networkstateatlas.com,www.networkstateatlas.com"'));
 }
 
 async function checkInactiveLabels() {
@@ -302,6 +372,9 @@ async function main() {
 		await connect();
 		await send('Runtime.enable');
 		await send('Page.enable');
+		// Keeps the real Umami script out of the test
+		await send('Network.enable');
+		await send('Network.setBlockedURLs', { urls: ['*cloud.umami.is*'] });
 		// The site reads "today" from the browser, so pin it to 2027-03-25
 		await send('Page.addScriptToEvaluateOnNewDocument', {
 			source: `(() => {
@@ -316,6 +389,7 @@ async function main() {
 
 		await checkWaysPage();
 		await checkProfiles();
+		await checkOutbound();
 		await checkInactiveLabels();
 		await checkPhoneWidth();
 		await checkLargeText();
