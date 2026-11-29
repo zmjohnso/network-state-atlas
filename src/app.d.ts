@@ -4,6 +4,11 @@ declare global {
 	/** YYYY-MM-DD, set in vite.config.ts */
 	const __BUILT_ON__: string;
 
+	/** Present once the Umami script has loaded */
+	interface Window {
+		umami?: { track(name: string, data: Record<string, string>): unknown };
+	}
+
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
