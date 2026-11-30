@@ -221,6 +221,11 @@
 			This will open a new GitHub issue pre-filled with your submission. You'll need a GitHub
 			account to complete the submission.
 		</p>
+		<p class="note">
+			By submitting you agree that the text may be published under
+			<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
+			and that you have the right to share it.
+		</p>
 	</form>
 </div>
 

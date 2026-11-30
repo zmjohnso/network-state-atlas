@@ -295,7 +295,7 @@ async function checkInactiveLabels() {
 
 async function checkPhoneWidth() {
 	await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: false });
-	for (const path of ['/', '/ways-out', '/directory']) {
+	for (const path of ['/', '/ways-out', '/directory', '/about', '/submit']) {
 		await visit(path);
 		const layout = await js(`(() => {
 			const header = document.querySelector('.header').getBoundingClientRect();
@@ -396,6 +396,11 @@ async function main() {
 
 		const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 		check('sitemap lists /ways-out', sitemap.includes('<loc>https://networkstateatlas.com/ways-out</loc>'));
+		const about = await (await fetch(`${BASE}/about`)).text();
+		check('About states the data terms', ['https://creativecommons.org/licenses/by/4.0/',
+			'Data from Network State Atlas (https://networkstateatlas.com), CC BY 4.0', 'MIT'].every((part) => about.includes(part)));
+		const submit = await (await fetch(`${BASE}/submit`)).text();
+		check('Submit states the terms', submit.includes('https://creativecommons.org/licenses/by/4.0/') && submit.includes('you have the right to share it'));
 		check('no uncaught page errors', exceptions.length === 0, exceptions.join(' | '));
 	} finally {
 		browser.kill();
