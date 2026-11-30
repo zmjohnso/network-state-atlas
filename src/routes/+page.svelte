@@ -180,4 +180,13 @@
 		flex: 1 0 260px;
 		isolation: isolate;
 	}
+
+	/* Positioned, because browsers differ on percentage heights inside a flexible box */
+	.map-page :global(.map-container) {
+		position: absolute;
+		inset: 0;
+		height: auto;
+		/* Without Leaflet's stylesheet, its tiles would otherwise spill down the page */
+		overflow: hidden;
+	}
 </style>

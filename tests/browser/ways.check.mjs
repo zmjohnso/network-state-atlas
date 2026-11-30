@@ -338,6 +338,23 @@ async function checkHome() {
 	check('without JavaScript home counts as of the build', built.includes('Find a way out') && built.includes('Try it (6)'), built);
 }
 
+// The map's own box must fill the space given to it without depending on Leaflet's stylesheet,
+// which comes from another server
+async function checkMapBox() {
+	const heights = () => js(`[document.querySelector('.map-page').getBoundingClientRect().height,
+		document.querySelector('.map-container').getBoundingClientRect().height, document.documentElement.scrollHeight - innerHeight]`);
+	const fills = ([box, map, extra]) => map >= 259 && Math.abs(box - map) <= 1 && extra <= 1;
+	await visit('/');
+	const normal = await heights();
+	check('the map fills its space', fills(normal), JSON.stringify(normal));
+	await send('Network.setBlockedURLs', { urls: ['*cloud.umami.is*', '*unpkg.com*'] });
+	await visit('/');
+	await wait(1000);
+	const unstyled = await heights();
+	check('the map keeps its size when its stylesheet fails to load', fills(unstyled), JSON.stringify(unstyled));
+	await send('Network.setBlockedURLs', { urls: ['*cloud.umami.is*'] });
+}
+
 async function checkProfileTitles() {
 	const read = () => js(`[document.title, document.querySelector('meta[name="description"]').content]`);
 	const expected = {
@@ -515,6 +532,7 @@ async function main() {
 		await checkOutbound();
 		await checkLevelPages();
 		await checkHome();
+		await checkMapBox();
 		await checkProfileTitles();
 		await checkNotFound(dir);
 		await checkInactiveLabels();
