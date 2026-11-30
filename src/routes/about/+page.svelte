@@ -84,6 +84,14 @@
 			<strong>Contribute:</strong> Know of a community that should be listed? Found an error?
 			<a href="https://github.com/zmjohnso/network-state-atlas" target="_blank" rel="noopener">Submit an issue on GitHub</a>.
 		</p>
+		<p>
+			<strong>Reuse:</strong> The community data is licensed under
+			<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+			Credit it as "Data from Network State Atlas (https://networkstateatlas.com), CC BY 4.0" and say
+			if you changed it. The code is MIT licensed and
+			<a href="https://github.com/zmjohnso/network-state-atlas" target="_blank" rel="noopener">on GitHub</a>.
+			Our name and images, and communities' names, logos and own words, are not included.
+		</p>
 	</section>
 </article>
 
@@ -109,6 +117,7 @@
 	}
 
 	p {
+		overflow-wrap: anywhere;
 		line-height: 1.7;
 		margin-bottom: 1rem;
 	}
