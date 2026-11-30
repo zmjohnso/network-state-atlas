@@ -52,6 +52,15 @@ export function groupRoutes(communities: Community[], today: string): Record<Way
 	return groups;
 }
 
+/** The grouped routes that can still be taken: those without ended editions. */
+export function openRoutes(communities: Community[], today: string): Record<WayLevel, Route[]> {
+	const groups = groupRoutes(communities, today);
+	for (const level of Object.keys(groups) as WayLevel[]) {
+		groups[level] = groups[level].filter(({ way }) => timingOf(way, today) !== 'past');
+	}
+	return groups;
+}
+
 export function unmappedCommunities(communities: Community[]): Community[] {
 	return communities
 		.filter((c) => c.status !== 'inactive' && !c.ways?.length)

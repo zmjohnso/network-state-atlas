@@ -8,7 +8,8 @@ const config = {
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
-			fallback: null,
+			// Served with status 404 for unknown addresses
+			fallback: '404.html',
 			precompress: false,
 			strict: true
 		})

@@ -2,7 +2,8 @@
 // drives a headless Chromium over the DevTools protocol.
 // Usage: CHROME_BIN=/path/to/headless_shell node tests/browser/ways.check.mjs
 import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -33,6 +34,7 @@ const place = (name, ways, status = 'active', extra = {}) => ({
 
 const fixture = [
 	place('Past', [dated('2026-05-30', '2026-06-27')]),
+	place('Winter', [dated('2027-01-05', '2027-01-20')]),
 	place('Older', [dated('2025-05-01', '2025-05-20')]),
 	place('Zed', [route()]),
 	place('Alpha', [route({ summary: `Long ${LONG_WORD}` })]),
@@ -131,7 +133,7 @@ async function checkWaysPage() {
 
 	const tryCards = await cards('try');
 	const names = tryCards.map((c) => c.name);
-	check('try routes are ordered', same(names, ['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Past', 'Older']), names);
+	check('try routes are ordered', same(names, ['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Winter', 'Past', 'Older']), names);
 
 	const text = (name) => tryCards.find((c) => c.name === name)?.text ?? '';
 	check('Ending and Current are happening now', ['Ending', 'Current'].every((n) => text(n).includes('Happening now')), text('Ending'));
@@ -168,7 +170,7 @@ async function checkWaysPage() {
 	}));
 	const builtOrder = builtCards.map((c) => c.slug);
 	check('without JavaScript ended editions come last',
-		same(builtOrder, ['ending', 'current', 'next', 'alpha', 'zed', 'past', 'older']), builtOrder);
+		same(builtOrder, ['winter', 'ending', 'current', 'next', 'alpha', 'zed', 'past', 'older']), builtOrder);
 	const builtEnded = builtCards.filter((c) => c.ended).map((c) => c.slug);
 	check('without JavaScript only editions ended before the build are labelled', same(builtEnded, ['past', 'older']), builtEnded);
 
@@ -273,6 +275,136 @@ async function checkOutbound() {
 	check('Umami counts only the real site', html.includes('data-domains="networkstateatlas.com,www.networkstateatlas.com"'));
 }
 
+async function checkLevelPages() {
+	const levels = {
+		online: ['Communities you can join online', 'Join a network state or digital community online', ['Current']],
+		try: ['Communities you can visit or try', 'Visit popup cities and intentional communities',
+			['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Winter', 'Past', 'Older']],
+		stay: ['Places to stay for longer than six weeks', 'Longer stays in popup cities and intentional communities', []],
+		relocate: ['Communities you can move to', 'Move to an intentional community or charter city', ['Stale']]
+	};
+	const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+	for (const [level, [heading, title, names]] of Object.entries(levels)) {
+		const path = `/ways-out/${level}`;
+		await visit(path);
+		const got = await js(`({
+			h1: document.querySelector('h1')?.textContent.trim(),
+			title: document.title,
+			canonical: document.querySelector('link[rel="canonical"]')?.href,
+			names: [...document.querySelectorAll('.route .community a')].map((a) => a.textContent.trim()),
+			others: [...document.querySelectorAll('.other-levels a')].map((a) => a.getAttribute('href')),
+			text: document.querySelector('main').innerText
+		})`);
+		check(`${path} has its heading and title`, got.h1 === heading && got.title === `${title} | Network State Atlas`, JSON.stringify(got));
+		check(`${path} has its canonical address`, got.canonical === `https://networkstateatlas.com${path}`, got.canonical);
+		check(`${path} lists its routes in order`, same(got.names, names), got.names);
+		check(`${path} says when it is empty`, got.text.includes('Nothing mapped here yet.') === (names.length === 0), got.text);
+		const others = [...Object.keys(levels).filter((l) => l !== level).map((l) => `/ways-out/${l}`), '/ways-out'];
+		check(`${path} links to the other levels`, same(got.others, others), got.others);
+		const html = await (await fetch(BASE + path)).text();
+		check(`${path} is built with its heading`, html.includes(heading));
+		check(`sitemap lists ${path}`, sitemap.includes(`<loc>https://networkstateatlas.com${path}</loc>`));
+	}
+
+	await visit('/ways-out/try');
+	await watchClicks();
+	const click = await fire('.route a[href*="/current?"]');
+	check('a level page route is counted', same(click.sent, [['outbound-click', { community: 'current', kind: 'route', level: 'try' }]]), JSON.stringify(click));
+
+	await visit('/ways-out');
+	const headings = await js(`[...document.querySelectorAll('section[data-level] h2 a')].map((a) => a.getAttribute('href'))`);
+	check('Ways Out headings link to level pages', same(headings, Object.keys(levels).map((l) => `/ways-out/${l}`)), headings);
+	await visit('/community/current');
+	const profile = await js(`[...document.querySelectorAll('.join h3 a')].map((a) => a.getAttribute('href'))`);
+	check('profile level headings link to level pages', same(profile, ['/ways-out/online', '/ways-out/try']), profile);
+}
+
+async function checkHome() {
+	await visit('/');
+	const got = await js(`({
+		h1: document.querySelector('.ways-strip h1')?.textContent.trim(),
+		text: document.querySelector('.ways-strip p')?.textContent.trim(),
+		links: [...document.querySelectorAll('.ways-strip a')].map((a) => [a.textContent.replace(/\\s+/g, ' ').trim(), a.getAttribute('href')]),
+		title: document.title
+	})`);
+	check('home has its heading, text and title', got.h1 === 'Find a way out' &&
+		got.text === 'Network states, popup cities and intentional communities, with sourced routes into them.' &&
+		got.title === 'Network State Atlas: find a way into a new community', JSON.stringify(got));
+	const links = [['Join online (1)', '/ways-out/online'], ['Try it (5)', '/ways-out/try'],
+		['Stay a while (0)', '/ways-out/stay'], ['Relocate (1)', '/ways-out/relocate']];
+	check('home counts only open routes of live communities', same(got.links, links), JSON.stringify(got.links));
+	const built = (await (await fetch(BASE)).text()).replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')
+		.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+	check('without JavaScript home counts as of the build', built.includes('Find a way out') && built.includes('Try it (6)'), built);
+}
+
+// The map's own box must fill the space given to it without depending on Leaflet's stylesheet,
+// which comes from another server
+async function checkMapBox() {
+	const heights = () => js(`[document.querySelector('.map-page').getBoundingClientRect().height,
+		document.querySelector('.map-container').getBoundingClientRect().height, document.documentElement.scrollHeight - innerHeight]`);
+	const fills = ([box, map, extra]) => map >= 259 && Math.abs(box - map) <= 1 && extra <= 1;
+	await visit('/');
+	const normal = await heights();
+	check('the map fills its space', fills(normal), JSON.stringify(normal));
+	await send('Network.setBlockedURLs', { urls: ['*cloud.umami.is*', '*unpkg.com*'] });
+	await visit('/');
+	await wait(1000);
+	const unstyled = await heights();
+	check('the map keeps its size when its stylesheet fails to load', fills(unstyled), JSON.stringify(unstyled));
+	await send('Network.setBlockedURLs', { urls: ['*cloud.umami.is*'] });
+}
+
+async function checkProfileTitles() {
+	const read = () => js(`[document.title, document.querySelector('meta[name="description"]').content]`);
+	const expected = {
+		current: ['Current: ways to join | Network State Atlas', 'Ways into Current: Join online, Try it. Current tagline'],
+		winter: ['Winter | Network State Atlas', 'Winter tagline'],
+		past: ['Past | Network State Atlas', 'Past tagline'],
+		blank: ['Blank | Network State Atlas', 'Blank tagline'],
+		gone: ['Gone | Network State Atlas', 'Gone tagline']
+	};
+	for (const [slug, wanted] of Object.entries(expected)) {
+		await visit(`/community/${slug}`);
+		const got = await read();
+		check(`/community/${slug} has the right title and description`, same(got, wanted), JSON.stringify(got));
+	}
+	const built = await (await fetch(`${BASE}/community/winter`)).text();
+	check('the built title reflects the build date', built.includes('<title>Winter: ways to join | Network State Atlas</title>'));
+}
+
+async function checkNotFound(dir) {
+	const root = join(dir, 'build');
+	check('the build has a not-found page', existsSync(join(root, '404.html')));
+	if (!existsSync(join(root, '404.html'))) return;
+	const types = { js: 'text/javascript', css: 'text/css', json: 'application/json', html: 'text/html' };
+	const server = createServer((request, response) => {
+		const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+		const file = [join(root, path), join(root, `${path}.html`)].find((f) => existsSync(f) && statSync(f).isFile());
+		const served = file ?? join(root, '404.html');
+		response.writeHead(file ? 200 : 404, { 'content-type': types[served.split('.').pop()] ?? 'application/octet-stream' });
+		response.end(readFileSync(served));
+	});
+	await new Promise((resolve) => server.listen(PORT + 1, resolve));
+	try {
+		for (const path of ['/nope/deeper', '/ways-out/nope', '/community/nope']) {
+			await send('Page.navigate', { url: `http://localhost:${PORT + 1}${path}` });
+			await wait(1500);
+			const got = await js(`({
+				h1: document.querySelector('main h1')?.textContent.trim(),
+				title: document.title,
+				links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')),
+				header: !!document.querySelector('.header')
+			})`);
+			check(`${path} shows the not-found page`, got.h1 === 'Page not found' && got.header &&
+				got.title === 'Page not found | Network State Atlas' && same(got.links, ['/', '/ways-out', '/directory']), JSON.stringify(got));
+		}
+	} finally {
+		server.closeAllConnections();
+		server.close();
+	}
+}
+
 async function checkInactiveLabels() {
 	await visit('/directory');
 	const cards = await js(`Object.fromEntries([...document.querySelectorAll('.card')].map((c) => [c.querySelector('h3').textContent.trim(), c.innerText]))`);
@@ -295,7 +427,7 @@ async function checkInactiveLabels() {
 
 async function checkPhoneWidth() {
 	await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: false });
-	for (const path of ['/', '/ways-out', '/directory', '/about', '/submit']) {
+	for (const path of ['/', '/ways-out', '/ways-out/try', '/directory', '/about', '/submit']) {
 		await visit(path);
 		const layout = await js(`(() => {
 			const header = document.querySelector('.header').getBoundingClientRect();
@@ -323,7 +455,7 @@ async function checkLargeText() {
 		await send('Page.setFontSizes', { fontSizes: { standard: font } });
 		for (const width of [375, 700, 1200]) {
 			await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
-			for (const path of ['/', '/ways-out', '/about', '/submit']) {
+			for (const path of ['/', '/ways-out', '/ways-out/try', '/about', '/submit']) {
 				await visit(path);
 				const layout = await js(`(() => {
 					const header = document.querySelector('.header').getBoundingClientRect();
@@ -337,6 +469,8 @@ async function checkLargeText() {
 						apart: items.every((a, i) => items.slice(i + 1).every((b) => apart(a, b))),
 						gap: document.querySelector('.main').getBoundingClientRect().top - header.bottom,
 						map: map && { top: map.top - header.bottom, bottom: innerHeight - map.bottom, height: map.height },
+						strip: document.querySelector('.ways-strip')?.getBoundingClientRect().toJSON(),
+						box: document.querySelector('.map-page')?.getBoundingClientRect().toJSON(),
 						legendTop: map && document.querySelector('.legend').getBoundingClientRect().top - header.bottom,
 						pageHeight: document.documentElement.scrollHeight - innerHeight
 					};
@@ -347,10 +481,16 @@ async function checkLargeText() {
 				check(`${name}: nothing hides under the header or scrolls sideways`,
 					Math.abs(layout.gap) <= 1 && layout.scroll <= width, JSON.stringify(layout));
 				if (path === '/') {
-					check(`${name}: the map fills the rest of the screen`,
-						!!layout.map && Math.abs(layout.map.top) <= 1 && Math.abs(layout.map.bottom) <= 1 && layout.map.height > 100 && layout.pageHeight <= 1,
-						JSON.stringify(layout));
-					check(`${name}: the legend stays below the header`, layout.legendTop >= -0.5, JSON.stringify(layout));
+					const { strip, box } = layout;
+					check(`${name}: the strip sits between the header and the map`,
+						!!strip && Math.abs(layout.map.top - strip.height) <= 1 && Math.abs(box.top - strip.bottom) <= 1, JSON.stringify(layout));
+					check(`${name}: the map stays usable and reaches the bottom`,
+						box.height >= 259 && layout.map.bottom <= 1 && layout.pageHeight >= -layout.map.bottom - 1, JSON.stringify(layout));
+					if (font === 16) {
+						check(`${name}: home fits without page scrolling`,
+							Math.abs(layout.map.bottom) <= 1 && layout.pageHeight <= 1, JSON.stringify(layout));
+					}
+					check(`${name}: the legend stays inside the map`, layout.legendTop >= layout.map.top - 0.5, JSON.stringify(layout));
 				}
 			}
 		}
@@ -390,6 +530,11 @@ async function main() {
 		await checkWaysPage();
 		await checkProfiles();
 		await checkOutbound();
+		await checkLevelPages();
+		await checkHome();
+		await checkMapBox();
+		await checkProfileTitles();
+		await checkNotFound(dir);
 		await checkInactiveLabels();
 		await checkPhoneWidth();
 		await checkLargeText();

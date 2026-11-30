@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { CATEGORY_LABELS, CATEGORY_COLORS, LEVEL_LABELS, STATUS_LABELS, type WayLevel } from '$lib/types';
-	import { groupRoutes, localDate, timingOf } from '$lib/ways';
+	import { groupRoutes, localDate, openRoutes, timingOf } from '$lib/ways';
 	import { taggedUrl, trackOutbound } from '$lib/outbound';
 	import MiniMap from '$lib/components/MiniMap.svelte';
 	import RouteCard from '$lib/components/RouteCard.svelte';
@@ -23,6 +23,14 @@
 	$: showJoinInfo = wayGroups.every(([, routes]) =>
 		routes.every(({ way }) => timingOf(way, asOf) === 'past')
 	);
+
+	$: openLevels = Object.entries(openRoutes([community], asOf))
+		.filter(([, routes]) => routes.length > 0)
+		.map(([level]) => LEVEL_LABELS[level as WayLevel]);
+	$: pageTitle = `${community.name}${openLevels.length ? ': ways to join' : ''} | Network State Atlas`;
+	$: pageDescription = openLevels.length
+		? `Ways into ${community.name}: ${openLevels.join(', ')}. ${community.tagline}`
+		: community.tagline;
 
 	$: editUrl = `https://github.com/zmjohnso/network-state-atlas/issues/new?${new URLSearchParams({
 		title: `Edit: ${community.name}`,
@@ -64,14 +72,14 @@
 </script>
 
 <svelte:head>
-	<title>{community.name} | Network State Atlas</title>
-	<meta name="description" content={community.tagline} />
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
 	<!-- Open Graph -->
-	<meta property="og:title" content="{community.name} | Network State Atlas" />
-	<meta property="og:description" content={community.tagline} />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
 	<!-- Twitter -->
-	<meta name="twitter:title" content="{community.name} | Network State Atlas" />
-	<meta name="twitter:description" content={community.tagline} />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
 	<!-- JSON-LD Structured Data -->
 	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
 </svelte:head>
@@ -129,7 +137,7 @@
 			{#if wayGroups.length > 0}
 				<h2>Ways in</h2>
 				{#each wayGroups as [level, routes] (level)}
-					<h3>{LEVEL_LABELS[level as WayLevel]}</h3>
+					<h3><a href="/ways-out/{level}">{LEVEL_LABELS[level as WayLevel]}</a></h3>
 					<div class="routes">
 						{#each routes as route (route.way)}
 							<RouteCard {route} {today} showCommunity={false} />
@@ -238,6 +246,11 @@
 	h3 {
 		font-size: 0.9375rem;
 		margin: 1rem 0 0.5rem;
+	}
+
+	h3 a {
+		color: inherit;
+		text-decoration: underline;
 	}
 
 	.routes {
