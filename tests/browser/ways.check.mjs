@@ -2,7 +2,8 @@
 // drives a headless Chromium over the DevTools protocol.
 // Usage: CHROME_BIN=/path/to/headless_shell node tests/browser/ways.check.mjs
 import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -337,6 +338,56 @@ async function checkHome() {
 	check('without JavaScript home counts as of the build', built.includes('Find a way out') && built.includes('Try it (6)'), built);
 }
 
+async function checkProfileTitles() {
+	const read = () => js(`[document.title, document.querySelector('meta[name="description"]').content]`);
+	const expected = {
+		current: ['Current: ways to join | Network State Atlas', 'Ways into Current: Join online, Try it. Current tagline'],
+		winter: ['Winter | Network State Atlas', 'Winter tagline'],
+		past: ['Past | Network State Atlas', 'Past tagline'],
+		blank: ['Blank | Network State Atlas', 'Blank tagline'],
+		gone: ['Gone | Network State Atlas', 'Gone tagline']
+	};
+	for (const [slug, wanted] of Object.entries(expected)) {
+		await visit(`/community/${slug}`);
+		const got = await read();
+		check(`/community/${slug} has the right title and description`, same(got, wanted), JSON.stringify(got));
+	}
+	const built = await (await fetch(`${BASE}/community/winter`)).text();
+	check('the built title reflects the build date', built.includes('<title>Winter: ways to join | Network State Atlas</title>'));
+}
+
+async function checkNotFound(dir) {
+	const root = join(dir, 'build');
+	check('the build has a not-found page', existsSync(join(root, '404.html')));
+	if (!existsSync(join(root, '404.html'))) return;
+	const types = { js: 'text/javascript', css: 'text/css', json: 'application/json', html: 'text/html' };
+	const server = createServer((request, response) => {
+		const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+		const file = [join(root, path), join(root, `${path}.html`)].find((f) => existsSync(f) && statSync(f).isFile());
+		const served = file ?? join(root, '404.html');
+		response.writeHead(file ? 200 : 404, { 'content-type': types[served.split('.').pop()] ?? 'application/octet-stream' });
+		response.end(readFileSync(served));
+	});
+	await new Promise((resolve) => server.listen(PORT + 1, resolve));
+	try {
+		for (const path of ['/nope/deeper', '/ways-out/nope', '/community/nope']) {
+			await send('Page.navigate', { url: `http://localhost:${PORT + 1}${path}` });
+			await wait(1500);
+			const got = await js(`({
+				h1: document.querySelector('main h1')?.textContent.trim(),
+				title: document.title,
+				links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')),
+				header: !!document.querySelector('.header')
+			})`);
+			check(`${path} shows the not-found page`, got.h1 === 'Page not found' && got.header &&
+				got.title === 'Page not found | Network State Atlas' && same(got.links, ['/', '/ways-out', '/directory']), JSON.stringify(got));
+		}
+	} finally {
+		server.closeAllConnections();
+		server.close();
+	}
+}
+
 async function checkInactiveLabels() {
 	await visit('/directory');
 	const cards = await js(`Object.fromEntries([...document.querySelectorAll('.card')].map((c) => [c.querySelector('h3').textContent.trim(), c.innerText]))`);
@@ -464,6 +515,8 @@ async function main() {
 		await checkOutbound();
 		await checkLevelPages();
 		await checkHome();
+		await checkProfileTitles();
+		await checkNotFound(dir);
 		await checkInactiveLabels();
 		await checkPhoneWidth();
 		await checkLargeText();
