@@ -318,6 +318,25 @@ async function checkLevelPages() {
 	check('profile level headings link to level pages', same(profile, ['/ways-out/online', '/ways-out/try']), profile);
 }
 
+async function checkHome() {
+	await visit('/');
+	const got = await js(`({
+		h1: document.querySelector('.ways-strip h1')?.textContent.trim(),
+		text: document.querySelector('.ways-strip p')?.textContent.trim(),
+		links: [...document.querySelectorAll('.ways-strip a')].map((a) => [a.textContent.replace(/\\s+/g, ' ').trim(), a.getAttribute('href')]),
+		title: document.title
+	})`);
+	check('home has its heading, text and title', got.h1 === 'Find a way out' &&
+		got.text === 'Network states, popup cities and intentional communities, with sourced routes into them.' &&
+		got.title === 'Network State Atlas: find a way into a new community', JSON.stringify(got));
+	const links = [['Join online (1)', '/ways-out/online'], ['Try it (5)', '/ways-out/try'],
+		['Stay a while (0)', '/ways-out/stay'], ['Relocate (1)', '/ways-out/relocate']];
+	check('home counts only open routes of live communities', same(got.links, links), JSON.stringify(got.links));
+	const built = (await (await fetch(BASE)).text()).replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')
+		.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+	check('without JavaScript home counts as of the build', built.includes('Find a way out') && built.includes('Try it (6)'), built);
+}
+
 async function checkInactiveLabels() {
 	await visit('/directory');
 	const cards = await js(`Object.fromEntries([...document.querySelectorAll('.card')].map((c) => [c.querySelector('h3').textContent.trim(), c.innerText]))`);
@@ -382,6 +401,8 @@ async function checkLargeText() {
 						apart: items.every((a, i) => items.slice(i + 1).every((b) => apart(a, b))),
 						gap: document.querySelector('.main').getBoundingClientRect().top - header.bottom,
 						map: map && { top: map.top - header.bottom, bottom: innerHeight - map.bottom, height: map.height },
+						strip: document.querySelector('.ways-strip')?.getBoundingClientRect().toJSON(),
+						box: document.querySelector('.map-page')?.getBoundingClientRect().toJSON(),
 						legendTop: map && document.querySelector('.legend').getBoundingClientRect().top - header.bottom,
 						pageHeight: document.documentElement.scrollHeight - innerHeight
 					};
@@ -392,10 +413,16 @@ async function checkLargeText() {
 				check(`${name}: nothing hides under the header or scrolls sideways`,
 					Math.abs(layout.gap) <= 1 && layout.scroll <= width, JSON.stringify(layout));
 				if (path === '/') {
-					check(`${name}: the map fills the rest of the screen`,
-						!!layout.map && Math.abs(layout.map.top) <= 1 && Math.abs(layout.map.bottom) <= 1 && layout.map.height > 100 && layout.pageHeight <= 1,
-						JSON.stringify(layout));
-					check(`${name}: the legend stays below the header`, layout.legendTop >= -0.5, JSON.stringify(layout));
+					const { strip, box } = layout;
+					check(`${name}: the strip sits between the header and the map`,
+						!!strip && Math.abs(layout.map.top - strip.height) <= 1 && Math.abs(box.top - strip.bottom) <= 1, JSON.stringify(layout));
+					check(`${name}: the map stays usable and reaches the bottom`,
+						box.height >= 259 && layout.map.bottom <= 1 && layout.pageHeight >= -layout.map.bottom - 1, JSON.stringify(layout));
+					if (font === 16) {
+						check(`${name}: home fits without page scrolling`,
+							Math.abs(layout.map.bottom) <= 1 && layout.pageHeight <= 1, JSON.stringify(layout));
+					}
+					check(`${name}: the legend stays inside the map`, layout.legendTop >= layout.map.top - 0.5, JSON.stringify(layout));
 				}
 			}
 		}
@@ -436,6 +463,7 @@ async function main() {
 		await checkProfiles();
 		await checkOutbound();
 		await checkLevelPages();
+		await checkHome();
 		await checkInactiveLabels();
 		await checkPhoneWidth();
 		await checkLargeText();
