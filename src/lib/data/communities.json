@@ -504,7 +504,7 @@
 		"name": "MoonDAO",
 		"category": "digital-community",
 		"tagline": "Funding challenges that get us closer to a lunar settlement",
-		"description": "MoonDAO is a decentralized autonomous organization focused on making space exploration accessible to everyone. They fund, collaborate, and compete on challenges that advance humanity's presence in space.",
+		"description": "MoonDAO is a decentralized autonomous organization focused on making space exploration accessible to everyone. To widen the human presence in space, it puts money into challenges, works with partners on them and enters them itself.",
 		"founded": 2021,
 		"status": "active",
 		"location": {
@@ -647,7 +647,7 @@
 		"ways": [
 			{
 				"level": "online",
-				"summary": "Apply for individual membership, which the board may approve or reject. No fee is listed, and the most a member can be required to contribute is £1.",
+				"summary": "Apply for individual membership, which the board may approve or reject. No fee is listed, and required contributions from a member are capped at £1.",
 				"url": "https://www.plumia.org/membership-terms/",
 				"checked": "2026-11-28"
 			},
@@ -811,7 +811,7 @@
 		"name": "Spectra Cities",
 		"category": "network-city",
 		"tagline": "Creating sustainable, human-centered urbanization combining physical and virtual worlds",
-		"description": "Spectra is building a network of sustainable micro-cities that combine physical placemaking with virtual world-building. The project focuses on creating human-centered, technologically progressive urban environments.",
+		"description": "Spectra is developing a network of very small, sustainable cities, joining the making of real places to the design of online worlds. Its aim is urban life that puts people first and embraces new technology.",
 		"founded": 2022,
 		"status": "active",
 		"location": {
@@ -1064,7 +1064,7 @@
 		"name": "Embassy Network",
 		"category": "network-city",
 		"tagline": "Creating place-based communities experimenting with new forms of governance and solidarity",
-		"description": "The Embassy Network is a global network of place-based communities sharing resources and experimenting with new forms of living together. Houses in the network operate as coliving spaces with shared values.",
+		"description": "The Embassy Network links communities around the world, each rooted in a particular place, that pool resources and try out new ways to live together. Houses in the network operate as coliving spaces with shared values.",
 		"founded": 2012,
 		"status": "active",
 		"location": {
@@ -1257,7 +1257,7 @@
 		"ways": [
 			{
 				"level": "try",
-				"summary": "Stay in a registered guesthouse. Guests are asked to contribute Rs 150 per adult per day.",
+				"summary": "Stay in a registered guesthouse. Each adult guest is asked for a daily contribution of Rs 150.",
 				"url": "https://auroville.org/page/guest-contribution",
 				"checked": "2026-11-28"
 			},
@@ -1508,7 +1508,7 @@
 		"name": "Catawba Digital Economic Zone",
 		"category": "special-economic-zone",
 		"tagline": "America's first jurisdiction built for fintech and digital assets",
-		"description": "The Catawba Digital Economic Zone (CDEZ) is a sovereign regulatory zone created by the Catawba Indian Nation of the Carolinas. It's the first jurisdiction in the United States designed specifically for digital entrepreneurs, featuring crypto-friendly regulations, DAO legal structures, and fintech bank charters under the ULEX legal system.",
+		"description": "The Catawba Digital Economic Zone (CDEZ) is a sovereign regulatory zone created by the Catawba Indian Nation of the Carolinas. Digital entrepreneurs are its target, and it is the first US jurisdiction set up specifically for them. Its offer includes rules friendly to crypto, legal forms for DAOs and charters for fintech banks, all within the ULEX legal system.",
 		"founded": 2022,
 		"status": "active",
 		"location": {
@@ -1825,7 +1825,7 @@
 		"name": "Small Farm Cities Africa",
 		"category": "intentional-community",
 		"tagline": "Tech-enabled agricultural communities creating jobs in Malawi",
-		"description": "Small Farm Cities Africa is a social impact startup building affordable, job-creating agricultural communities in Malawi. The model integrates commercial drip-irrigated greenhouse farming, poultry, aquaculture, and hyper-affordable housing to unlock home ownership and upward mobility for working-class Africans.",
+		"description": "Small Farm Cities Africa, a startup with social aims, is developing low-cost farming communities in Malawi that are meant to create jobs. Its model pairs very cheap homes with commercial farming: drip-irrigated greenhouses, chickens and fish. The goal is to open home ownership and a path upward to working-class Africans.",
 		"founded": 2020,
 		"status": "active",
 		"location": {
@@ -1850,7 +1850,7 @@
 			},
 			{
 				"level": "stay",
-				"summary": "Internship for Malawian students and recent graduates, with a monthly stipend and housing. Intake is open all year.",
+				"summary": "Malawians who are studying or have lately graduated can intern with housing and a monthly stipend provided. Applications are taken year-round.",
 				"url": "https://www.smallfarmcities.com/internship",
 				"checked": "2026-11-28",
 				"place": "Malawi"
