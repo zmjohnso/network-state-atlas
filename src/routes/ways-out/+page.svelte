@@ -1,19 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import RouteCard from '$lib/components/RouteCard.svelte';
-	import { LEVEL_LABELS, type WayLevel } from '$lib/types';
+	import { LEVEL_HINTS, LEVEL_LABELS, type WayLevel } from '$lib/types';
 	import { groupRoutes, localDate, unmappedCommunities } from '$lib/ways';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	const DESCRIPTION = 'Find a way out: routes into new communities, grouped by how much they ask of you.';
-	const LEVEL_HINTS: Record<WayLevel, string> = {
-		online: 'Take part without going anywhere',
-		try: 'Visit for up to six weeks',
-		stay: 'Live there for longer than six weeks',
-		relocate: 'Move with no end date'
-	};
 	const levels = Object.entries(LEVEL_LABELS) as [WayLevel, string][];
 
 	// Set in the browser, so a page built weeks ago does not call old dates current

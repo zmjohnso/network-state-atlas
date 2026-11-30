@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as w from '../src/lib/ways.ts';
+import { LEVEL_PAGES } from '../src/lib/levelPages.ts';
 
 const route = (extra = {}) => ({ level: 'try', summary: 's', url: 'https://example.com', checked: '2026-11-28', ...extra });
 const dated = (start, end) => route({ start, end });
@@ -53,4 +54,23 @@ test('formats dates', () => {
 	assert.equal(w.formatDateRange('2026-12-25', '2027-01-03'), 'Dec 25, 2026 to Jan 3, 2027');
 	assert.equal(w.formatDateRange('2027-03-23', '2027-03-23'), 'Mar 23, 2027');
 	assert.equal(w.lastHeld('2027-03-30'), 'Last held Mar 2027');
+});
+
+test('open routes leave out ended editions and inactive communities', () => {
+	const open = w.openRoutes(all, TODAY);
+	assert.deepEqual(open.try.map((r) => r.community.name), ['Current', 'Next', 'Alpha', 'Zed']);
+});
+
+test('an edition ending today is still open', () => {
+	assert.equal(w.openRoutes([place('Ending', [dated('2027-03-01', TODAY)])], TODAY).try.length, 1);
+});
+
+test('every level has page wording', () => {
+	assert.deepEqual(Object.keys(LEVEL_PAGES), ['online', 'try', 'stay', 'relocate']);
+	assert.deepEqual(Object.values(LEVEL_PAGES).map((p) => [p.heading, p.title]), [
+		['Communities you can join online', 'Join a network state or digital community online'],
+		['Communities you can visit or try', 'Visit popup cities and intentional communities'],
+		['Places to stay for longer than six weeks', 'Longer stays in popup cities and intentional communities'],
+		['Communities you can move to', 'Move to an intentional community or charter city']
+	]);
 });

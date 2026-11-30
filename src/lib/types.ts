@@ -61,6 +61,13 @@ export const LEVEL_LABELS: Record<WayLevel, string> = {
 	relocate: 'Relocate'
 };
 
+export const LEVEL_HINTS: Record<WayLevel, string> = {
+	online: 'Take part without going anywhere',
+	try: 'Visit for up to six weeks',
+	stay: 'Live there for longer than six weeks',
+	relocate: 'Move with no end date'
+};
+
 export const CATEGORY_LABELS: Record<CategoryType, string> = {
 	'network-state': 'Network State',
 	'network-city': 'Network City',
