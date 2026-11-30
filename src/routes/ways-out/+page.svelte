@@ -38,7 +38,7 @@
 	<div class="levels">
 		{#each levels as [level, label]}
 			<section data-level={level}>
-				<h2>{label}</h2>
+				<h2><a href="/ways-out/{level}">{label}</a></h2>
 				<p class="hint">{LEVEL_HINTS[level]}</p>
 				<div class="routes">
 					{#each groups[level] as route (route.way)}
@@ -88,6 +88,11 @@
 	h2 {
 		margin: 0;
 		font-size: 1.125rem;
+	}
+
+	h2 a {
+		color: inherit;
+		text-decoration: underline;
 	}
 
 	.hint {

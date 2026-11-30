@@ -129,7 +129,7 @@
 			{#if wayGroups.length > 0}
 				<h2>Ways in</h2>
 				{#each wayGroups as [level, routes] (level)}
-					<h3>{LEVEL_LABELS[level as WayLevel]}</h3>
+					<h3><a href="/ways-out/{level}">{LEVEL_LABELS[level as WayLevel]}</a></h3>
 					<div class="routes">
 						{#each routes as route (route.way)}
 							<RouteCard {route} {today} showCommunity={false} />
@@ -238,6 +238,11 @@
 	h3 {
 		font-size: 0.9375rem;
 		margin: 1rem 0 0.5rem;
+	}
+
+	h3 a {
+		color: inherit;
+		text-decoration: underline;
 	}
 
 	.routes {

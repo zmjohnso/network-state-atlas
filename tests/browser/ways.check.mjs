@@ -33,6 +33,7 @@ const place = (name, ways, status = 'active', extra = {}) => ({
 
 const fixture = [
 	place('Past', [dated('2026-05-30', '2026-06-27')]),
+	place('Winter', [dated('2027-01-05', '2027-01-20')]),
 	place('Older', [dated('2025-05-01', '2025-05-20')]),
 	place('Zed', [route()]),
 	place('Alpha', [route({ summary: `Long ${LONG_WORD}` })]),
@@ -131,7 +132,7 @@ async function checkWaysPage() {
 
 	const tryCards = await cards('try');
 	const names = tryCards.map((c) => c.name);
-	check('try routes are ordered', same(names, ['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Past', 'Older']), names);
+	check('try routes are ordered', same(names, ['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Winter', 'Past', 'Older']), names);
 
 	const text = (name) => tryCards.find((c) => c.name === name)?.text ?? '';
 	check('Ending and Current are happening now', ['Ending', 'Current'].every((n) => text(n).includes('Happening now')), text('Ending'));
@@ -168,7 +169,7 @@ async function checkWaysPage() {
 	}));
 	const builtOrder = builtCards.map((c) => c.slug);
 	check('without JavaScript ended editions come last',
-		same(builtOrder, ['ending', 'current', 'next', 'alpha', 'zed', 'past', 'older']), builtOrder);
+		same(builtOrder, ['winter', 'ending', 'current', 'next', 'alpha', 'zed', 'past', 'older']), builtOrder);
 	const builtEnded = builtCards.filter((c) => c.ended).map((c) => c.slug);
 	check('without JavaScript only editions ended before the build are labelled', same(builtEnded, ['past', 'older']), builtEnded);
 
@@ -273,6 +274,50 @@ async function checkOutbound() {
 	check('Umami counts only the real site', html.includes('data-domains="networkstateatlas.com,www.networkstateatlas.com"'));
 }
 
+async function checkLevelPages() {
+	const levels = {
+		online: ['Communities you can join online', 'Join a network state or digital community online', ['Current']],
+		try: ['Communities you can visit or try', 'Visit popup cities and intentional communities',
+			['Ending', 'Current', 'Next', 'Alpha', 'Zed', 'Winter', 'Past', 'Older']],
+		stay: ['Places to stay for longer than six weeks', 'Longer stays in popup cities and intentional communities', []],
+		relocate: ['Communities you can move to', 'Move to an intentional community or charter city', ['Stale']]
+	};
+	const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+	for (const [level, [heading, title, names]] of Object.entries(levels)) {
+		const path = `/ways-out/${level}`;
+		await visit(path);
+		const got = await js(`({
+			h1: document.querySelector('h1')?.textContent.trim(),
+			title: document.title,
+			canonical: document.querySelector('link[rel="canonical"]')?.href,
+			names: [...document.querySelectorAll('.route .community a')].map((a) => a.textContent.trim()),
+			others: [...document.querySelectorAll('.other-levels a')].map((a) => a.getAttribute('href')),
+			text: document.querySelector('main').innerText
+		})`);
+		check(`${path} has its heading and title`, got.h1 === heading && got.title === `${title} | Network State Atlas`, JSON.stringify(got));
+		check(`${path} has its canonical address`, got.canonical === `https://networkstateatlas.com${path}`, got.canonical);
+		check(`${path} lists its routes in order`, same(got.names, names), got.names);
+		check(`${path} says when it is empty`, got.text.includes('Nothing mapped here yet.') === (names.length === 0), got.text);
+		const others = [...Object.keys(levels).filter((l) => l !== level).map((l) => `/ways-out/${l}`), '/ways-out'];
+		check(`${path} links to the other levels`, same(got.others, others), got.others);
+		const html = await (await fetch(BASE + path)).text();
+		check(`${path} is built with its heading`, html.includes(heading));
+		check(`sitemap lists ${path}`, sitemap.includes(`<loc>https://networkstateatlas.com${path}</loc>`));
+	}
+
+	await visit('/ways-out/try');
+	await watchClicks();
+	const click = await fire('.route a[href*="/current?"]');
+	check('a level page route is counted', same(click.sent, [['outbound-click', { community: 'current', kind: 'route', level: 'try' }]]), JSON.stringify(click));
+
+	await visit('/ways-out');
+	const headings = await js(`[...document.querySelectorAll('section[data-level] h2 a')].map((a) => a.getAttribute('href'))`);
+	check('Ways Out headings link to level pages', same(headings, Object.keys(levels).map((l) => `/ways-out/${l}`)), headings);
+	await visit('/community/current');
+	const profile = await js(`[...document.querySelectorAll('.join h3 a')].map((a) => a.getAttribute('href'))`);
+	check('profile level headings link to level pages', same(profile, ['/ways-out/online', '/ways-out/try']), profile);
+}
+
 async function checkInactiveLabels() {
 	await visit('/directory');
 	const cards = await js(`Object.fromEntries([...document.querySelectorAll('.card')].map((c) => [c.querySelector('h3').textContent.trim(), c.innerText]))`);
@@ -295,7 +340,7 @@ async function checkInactiveLabels() {
 
 async function checkPhoneWidth() {
 	await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: false });
-	for (const path of ['/', '/ways-out', '/directory', '/about', '/submit']) {
+	for (const path of ['/', '/ways-out', '/ways-out/try', '/directory', '/about', '/submit']) {
 		await visit(path);
 		const layout = await js(`(() => {
 			const header = document.querySelector('.header').getBoundingClientRect();
@@ -323,7 +368,7 @@ async function checkLargeText() {
 		await send('Page.setFontSizes', { fontSizes: { standard: font } });
 		for (const width of [375, 700, 1200]) {
 			await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
-			for (const path of ['/', '/ways-out', '/about', '/submit']) {
+			for (const path of ['/', '/ways-out', '/ways-out/try', '/about', '/submit']) {
 				await visit(path);
 				const layout = await js(`(() => {
 					const header = document.querySelector('.header').getBoundingClientRect();
@@ -390,6 +435,7 @@ async function main() {
 		await checkWaysPage();
 		await checkProfiles();
 		await checkOutbound();
+		await checkLevelPages();
 		await checkInactiveLabels();
 		await checkPhoneWidth();
 		await checkLargeText();

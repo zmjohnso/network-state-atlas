@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import type { Community } from '$lib/types';
+import { LEVEL_LABELS, type Community } from '$lib/types';
 import communitiesData from '$lib/data/communities.json';
 
 export const prerender = true;
@@ -13,6 +13,7 @@ export const GET: RequestHandler = async () => {
 		{ path: '', priority: '1.0', changefreq: 'weekly' },
 		{ path: '/ways-out', priority: '0.9', changefreq: 'weekly' },
 		{ path: '/directory', priority: '0.9', changefreq: 'weekly' },
+		...Object.keys(LEVEL_LABELS).map((level) => ({ path: `/ways-out/${level}`, priority: '0.9', changefreq: 'weekly' })),
 		{ path: '/about', priority: '0.7', changefreq: 'monthly' },
 		{ path: '/submit', priority: '0.5', changefreq: 'monthly' }
 	];
