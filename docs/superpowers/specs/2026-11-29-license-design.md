@@ -35,7 +35,7 @@ It has failed if we claim to license text that is not ours, if a reuser cannot t
 | `package.json` | `"license": "MIT"` |
 | `README.md` | A License section (below) |
 | About page | Data is CC BY 4.0 with a link and the credit line; code is MIT with a link to the repo |
-| Submit page | A line beside the submit button: by submitting you agree your text may be published under CC BY 4.0, and that you may share it |
+| Submit page | A line beside the submit button: by submitting you agree your own writing may be published under CC BY 4.0, and that you may share it. Community names, taglines and quoted words stay with their owners |
 
 The README License section says:
 

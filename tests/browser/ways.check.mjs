@@ -323,7 +323,7 @@ async function checkLargeText() {
 		await send('Page.setFontSizes', { fontSizes: { standard: font } });
 		for (const width of [375, 700, 1200]) {
 			await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
-			for (const path of ['/', '/ways-out']) {
+			for (const path of ['/', '/ways-out', '/about', '/submit']) {
 				await visit(path);
 				const layout = await js(`(() => {
 					const header = document.querySelector('.header').getBoundingClientRect();
@@ -400,7 +400,8 @@ async function main() {
 		check('About states the data terms', ['https://creativecommons.org/licenses/by/4.0/',
 			'Data from Network State Atlas (https://networkstateatlas.com), CC BY 4.0', 'MIT'].every((part) => about.includes(part)));
 		const submit = await (await fetch(`${BASE}/submit`)).text();
-		check('Submit states the terms', submit.includes('https://creativecommons.org/licenses/by/4.0/') && submit.includes('you have the right to share it'));
+		check('Submit states the terms', submit.includes('https://creativecommons.org/licenses/by/4.0/') &&
+			['your own writing', 'you have the right to share it', 'stay with their owners'].every((part) => submit.includes(part)));
 		check('no uncaught page errors', exceptions.length === 0, exceptions.join(' | '));
 	} finally {
 		browser.kill();

@@ -24,6 +24,7 @@ Close in places, kept because they are short plain facts, conditions or attribut
 ## Site notes
 
 - No spam, hijacking or certificate trouble on any page visited.
+- No page that loaded redirected to another domain.
 - moondao.com's home page has a betting-style feature ("DePrize"). It appears to be part of the project's own site.
 
 ## Claims to revisit (not changed)

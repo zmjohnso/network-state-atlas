@@ -117,6 +117,7 @@
 	}
 
 	p {
+		overflow-wrap: anywhere;
 		line-height: 1.7;
 		margin-bottom: 1rem;
 	}

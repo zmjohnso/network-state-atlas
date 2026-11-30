@@ -222,9 +222,10 @@
 			account to complete the submission.
 		</p>
 		<p class="note">
-			By submitting you agree that the text may be published under
+			By submitting you agree that your own writing may be published under
 			<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
 			and that you have the right to share it.
+			Community names, taglines and quoted words stay with their owners.
 		</p>
 	</form>
 </div>

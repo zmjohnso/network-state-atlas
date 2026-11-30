@@ -504,7 +504,7 @@
 		"name": "MoonDAO",
 		"category": "digital-community",
 		"tagline": "Funding challenges that get us closer to a lunar settlement",
-		"description": "MoonDAO is a decentralized autonomous organization focused on making space exploration accessible to everyone. To widen the human presence in space, it puts money into challenges, works with partners on them and enters them itself.",
+		"description": "MoonDAO is a decentralized autonomous organization focused on making space exploration accessible to everyone. To advance the human presence in space, it puts money into challenges, works with partners on them and competes in them.",
 		"founded": 2021,
 		"status": "active",
 		"location": {
@@ -1508,7 +1508,7 @@
 		"name": "Catawba Digital Economic Zone",
 		"category": "special-economic-zone",
 		"tagline": "America's first jurisdiction built for fintech and digital assets",
-		"description": "The Catawba Digital Economic Zone (CDEZ) is a sovereign regulatory zone created by the Catawba Indian Nation of the Carolinas. Digital entrepreneurs are its target, and it is the first US jurisdiction set up specifically for them. Its offer includes rules friendly to crypto, legal forms for DAOs and charters for fintech banks, all within the ULEX legal system.",
+		"description": "The Catawba Digital Economic Zone (CDEZ) is a sovereign regulatory zone created by the Catawba Indian Nation of the Carolinas. Digital entrepreneurs are its target, and it is the first US jurisdiction set up specifically for them. Its offer includes rules friendly to crypto, legal forms for DAOs and charters for fintech banks under the ULEX legal system.",
 		"founded": 2022,
 		"status": "active",
 		"location": {
@@ -1825,7 +1825,7 @@
 		"name": "Small Farm Cities Africa",
 		"category": "intentional-community",
 		"tagline": "Tech-enabled agricultural communities creating jobs in Malawi",
-		"description": "Small Farm Cities Africa, a startup with social aims, is developing low-cost farming communities in Malawi that are meant to create jobs. Its model pairs very cheap homes with commercial farming: drip-irrigated greenhouses, chickens and fish. The goal is to open home ownership and a path upward to working-class Africans.",
+		"description": "Small Farm Cities Africa, a startup with social aims, is developing low-cost farming communities in Malawi that create jobs. Its model pairs very low-cost homes with commercial farming: drip-irrigated greenhouses, chickens and fish. The goal is to open home ownership and a path upward to working-class Africans.",
 		"founded": 2020,
 		"status": "active",
 		"location": {
@@ -1850,7 +1850,7 @@
 			},
 			{
 				"level": "stay",
-				"summary": "Malawians who are studying or have lately graduated can intern with housing and a monthly stipend provided. Applications are taken year-round.",
+				"summary": "Malawians who are studying or have recently graduated can intern with housing and a monthly stipend provided. New interns can start at any time of year.",
 				"url": "https://www.smallfarmcities.com/internship",
 				"checked": "2026-11-28",
 				"place": "Malawi"
